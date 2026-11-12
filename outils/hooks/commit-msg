@@ -1,0 +1,26 @@
+#!/bin/bash
+# Vérifie le message : « <partie>: <résumé> » sur la première ligne, 72 caractères au plus,
+# une ligne vide avant le détail, et rien qui gênerait la copie publique. Voir .gitmessage.
+parties='meca|carte|firmware|outils|gcode|doc|projet'
+mot=$(printf '%s' c l a u d e)
+texte=$(grep -v '^#' "$1")
+premiere=$(printf '%s\n' "$texte" | sed '/^[[:space:]]*$/d' | head -1)
+deuxieme=$(printf '%s\n' "$texte" | sed -n 2p)
+case "$premiere" in
+  Merge*|Revert*|fixup!*|squash!*) exit 0 ;;
+esac
+if ! printf '%s' "$premiere" | grep -E "^($parties)(, ($parties))*: .+" >/dev/null; then
+  echo "Message refusé : la première ligne doit être « <partie>: <résumé> »," >&2
+  echo "  avec une partie parmi : ${parties//|/, } (voir .gitmessage)." >&2
+  echo "  reçu : $premiere" >&2; exit 1
+fi
+if [ "${#premiere}" -gt 72 ]; then
+  echo "Message refusé : première ligne de ${#premiere} caractères (72 au plus)." >&2; exit 1
+fi
+if [ -n "$deuxieme" ]; then
+  echo "Message refusé : laisse une ligne vide après la première ligne." >&2; exit 1
+fi
+if printf '%s' "$texte" | grep -i -E "$mot|co-authored-by" >/dev/null; then
+  echo "Message refusé : dépôt public, pas de mention de l'assistant ni de Co-Authored-By." >&2; exit 1
+fi
+exit 0

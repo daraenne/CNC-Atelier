@@ -1,0 +1,18 @@
+# Fins de ligne LF partout, même avec core.autocrlf=true (réglage par défaut de Git pour Windows).
+* text=auto eol=lf
+
+# Binaires : CAO, impression 3D, images, documents, firmwares compilés
+*.SLDPRT binary
+*.SLDASM binary
+*.stp binary
+*.3mf binary
+*.hex binary
+*.bin binary
+*.eep binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.pdf binary
+
+# Captures série brutes de Grbl (fins de ligne \r\r\n d'origine) : gardées octet pour octet.
+Software/firmware/backups/**/*.txt binary

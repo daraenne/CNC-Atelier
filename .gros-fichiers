@@ -1,0 +1,3 @@
+# Fichiers autorisés à dépasser 5 Mo (lu par outils/hooks/pre-commit), un chemin par ligne.
+# Assemblage SolidWorks de la V1 : pas de STEP versionné, c'est la seule source de l'assemblage.
+Meca/MK1/Assemblage1.SLDASM

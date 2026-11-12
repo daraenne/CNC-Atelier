@@ -1,0 +1,109 @@
+; SURFACAGE DU PLATEAU - genere par Software/tools/make_surfacage_gcode.py
+; Fraise D32 2 dents, 10000 tr/min, F1500 (0.075 mm/dent), 0.50 mm en 2 passe(s), pas lateral 22.2 mm
+; Zone (centre outil, machine) : X -294..-5  Y -298..-2
+; PREREQUIS : homing fait ($H), fraise de surfacage montee, plateau degage.
+; Pauses M0 : reprendre avec ~ (bouton Pause de Candle) ou Reprendre dans UGS.
+
+; === 1. Palpage du plateau (equerre 5 mm au centre) ===
+G21 G90 G17 G94
+M5 M9
+G92.1
+G53 G0 Z-5.000
+G53 G0 X-150.000 Y-150.000
+; PAUSE : poser l'equerre (5 mm) SOUS LES PLAQUETTES de la fraise, pincer l'aimant sur l'outil
+M0
+; Descente rapide de 100 mm (equerre mesuree vers Z-186 machine), puis palpage
+G53 G0 Z-105.000
+G91
+; Approche (jusqu'a Z-199 machine), recul 2 mm, palpage lent
+G38.2 Z-94.000 F150
+G0 Z2
+G38.2 Z-4 F20
+G90
+; Dessus de l'equerre = Z5 => plateau = Z0
+G92 Z5.000
+G53 G0 Z-5.000
+; PAUSE : retirer l'equerre ET l'aimant
+M0
+
+; === 2. Contour a blanc a Z+1, broche arretee (verifier les rebords) ===
+G53 G0 X-294.000 Y-298.000
+G1 Z1 F300
+G53 G1 X-5.000 Y-298.000 F1500
+G53 G1 X-5.000 Y-2.000
+G53 G1 X-294.000 Y-2.000
+G53 G1 X-294.000 Y-298.000
+G53 G0 Z-5.000
+; PAUSE : contour OK, rien touche ? La broche va demarrer (10000 tr/min)
+M0
+
+; === 3. Surfacage ===
+M3 S10000
+G4 P2
+G53 G0 X-294.000 Y-298.000
+; Passe 1/2 : Z-0.250
+G1 Z1 F300
+G1 Z-0.250 F60
+G53 G1 Y-2.000 F1500
+G53 G1 X-271.769 F1500
+G53 G1 Y-298.000 F1500
+G53 G1 X-249.538 F1500
+G53 G1 Y-2.000 F1500
+G53 G1 X-227.308 F1500
+G53 G1 Y-298.000 F1500
+G53 G1 X-205.077 F1500
+G53 G1 Y-2.000 F1500
+G53 G1 X-182.846 F1500
+G53 G1 Y-298.000 F1500
+G53 G1 X-160.615 F1500
+G53 G1 Y-2.000 F1500
+G53 G1 X-138.385 F1500
+G53 G1 Y-298.000 F1500
+G53 G1 X-116.154 F1500
+G53 G1 Y-2.000 F1500
+G53 G1 X-93.923 F1500
+G53 G1 Y-298.000 F1500
+G53 G1 X-71.692 F1500
+G53 G1 Y-2.000 F1500
+G53 G1 X-49.462 F1500
+G53 G1 Y-298.000 F1500
+G53 G1 X-27.231 F1500
+G53 G1 Y-2.000 F1500
+G53 G1 X-5.000 F1500
+G53 G1 Y-298.000 F1500
+; Passe 2/2 : Z-0.500
+G1 Z-0.500 F60
+G53 G1 Y-2.000 F1500
+G53 G1 X-27.231 F1500
+G53 G1 Y-298.000 F1500
+G53 G1 X-49.462 F1500
+G53 G1 Y-2.000 F1500
+G53 G1 X-71.692 F1500
+G53 G1 Y-298.000 F1500
+G53 G1 X-93.923 F1500
+G53 G1 Y-2.000 F1500
+G53 G1 X-116.154 F1500
+G53 G1 Y-298.000 F1500
+G53 G1 X-138.385 F1500
+G53 G1 Y-2.000 F1500
+G53 G1 X-160.615 F1500
+G53 G1 Y-298.000 F1500
+G53 G1 X-182.846 F1500
+G53 G1 Y-2.000 F1500
+G53 G1 X-205.077 F1500
+G53 G1 Y-298.000 F1500
+G53 G1 X-227.308 F1500
+G53 G1 Y-2.000 F1500
+G53 G1 X-249.538 F1500
+G53 G1 Y-298.000 F1500
+G53 G1 X-271.769 F1500
+G53 G1 Y-2.000 F1500
+G53 G1 X-294.000 F1500
+G53 G1 Y-298.000 F1500
+
+; === 4. Fin : broche arretee, Z en haut, plateau vers l'operateur ===
+M5
+G53 G0 Z-5.000
+G53 G0 X-150.000 Y-280.000
+G92.1
+M30

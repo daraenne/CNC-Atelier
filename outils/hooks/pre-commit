@@ -1,0 +1,48 @@
+#!/bin/bash
+# Contrôles avant chaque commit (activé par : git config core.hooksPath outils/hooks).
+#  1. pas de fin de ligne CRLF dans les fichiers texte ;
+#  2. pas de fichier de plus de 5 Mo, sauf ceux listés dans .gros-fichiers ;
+#  3. rien qui ressemble à un secret : jetons, clés privées, mots de passe en clair ;
+#  4. dépôt public : aucune mention de l'assistant de code dans les fichiers suivis
+#     (la copie GitHub serait refusée), sauf dans les fichiers que le filtre de publication retire.
+# Contourner (en connaissance de cause, avec l'accord du propriétaire) : git commit --no-verify
+set -uo pipefail
+erreur=0
+mapfile -t fichiers < <(git diff --cached --name-only --diff-filter=ACMR)
+[ ${#fichiers[@]} -eq 0 ] && exit 0
+
+# Mot interdit, assemblé ici pour que ce fichier ne le contienne pas lui-même.
+mot=$(printf '%s' c l a u d e)
+retires_par_le_filtre="^($(printf '%s' C L A U D E)\.md|.*/$(printf '%s' C L A U D E)\.md|\.$mot/.*|\.mcp\.json|(.*/)?\.gitignore|\.githubignore)$"
+
+autorises=$(grep -v '^#' .gros-fichiers 2>/dev/null | sed '/^[[:space:]]*$/d')
+
+for f in "${fichiers[@]}"; do
+  # Contenu tel qu'il sera enregistré (index). Fichier binaire (numstat « - - ») : pas de contrôle CRLF.
+  binaire=0
+  git diff --cached --numstat -- "$f" | grep '^-' >/dev/null && binaire=1
+  # Sous-module (gitlink) : rien à lire.
+  [ "$(git ls-files -s -- "$f" | cut -d' ' -f1)" = "160000" ] && continue
+  if [ $binaire = 0 ] && [ "$(git show ":$f" | tr -cd '\r' | wc -c)" -gt 0 ]; then
+    echo "CRLF : $f" >&2; erreur=1
+  fi
+  taille=$(git cat-file -s ":$f")
+  if [ "$taille" -gt 5242880 ] && ! printf '%s\n' "$autorises" | grep -Fx -- "$f" >/dev/null; then
+    echo "Fichier de plus de 5 Mo : $f ($((taille / 1048576)) Mo) ; à lister dans .gros-fichiers si c'est voulu" >&2; erreur=1
+  fi
+  if ! printf '%s' "$f" | grep -E "$retires_par_le_filtre" >/dev/null; then
+    if printf '%s' "$f" | grep -i "$mot" >/dev/null || git show ":$f" | grep -a -i "$mot" >/dev/null; then
+      echo "Mention de l'assistant dans $f : la copie publique serait refusée" >&2; erreur=1
+    fi
+  fi
+done
+
+motif='tk_[A-Za-z0-9]{29}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|tskey-[a-z]+-[A-Za-z0-9-]{20,}|BEGIN [A-Z ]*PRIVATE KEY|wpa_passphrase=[^$[:space:]]|(JETON|TOKEN|PASSWORD|MDP|APIKEY|API_KEY)=["'\'']?[A-Za-z0-9_+/-]{16,}'
+# Ce fichier est exclu de ce contrôle : sa ligne de motifs ressemble elle-même à un secret.
+if git diff --cached -U0 --no-color -a -- "${fichiers[@]}" ':!outils/hooks/pre-commit' | grep -a '^+' | grep -a -v '^+++' | grep -a -E -n "$motif" >&2; then
+  echo "Secret probable dans les lignes ci-dessus : retire-le." >&2
+  erreur=1
+fi
+
+[ $erreur = 0 ] || echo "Commit refusé par outils/hooks/pre-commit." >&2
+exit $erreur

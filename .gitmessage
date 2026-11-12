@@ -1,0 +1,14 @@
+# <partie>: <ce qui change, à l'infinitif ou au présent, 72 caractères au plus>
+#
+# Pourquoi et comment, en quelques lignes si besoin (lignes de 72 caractères au plus).
+# Ce qui a été essayé, mesuré ou validé sur la machine.
+#
+# <partie> : meca, carte, firmware, outils, gcode, doc ou projet.
+# Plusieurs parties : les séparer par une virgule (carte, firmware: …).
+#
+# Dépôt publié sur GitHub : pas de mention d'assistant ni de ligne Co-Authored-By.
+#
+# Exemples :
+#   firmware: PWM broche à 244 Hz pour le convertisseur 0-10 V
+#   carte: entrées 24 V isolées
+#   doc: courants à vide de la broche

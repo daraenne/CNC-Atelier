@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Grbl : compiler",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File Software/firmware/grbl.ps1 build",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Grbl : compiler + flasher",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File Software/firmware/grbl.ps1 flash -Port ${input:port}",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Grbl : sauvegarder la carte (flash + EEPROM)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File Software/firmware/grbl.ps1 backup -Port ${input:port}",
+      "problemMatcher": []
+    },
+    {
+      "label": "Grbl : reflasher le firmware valide (swapYZ)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File Software/firmware/grbl.ps1 flash-swapYZ -Port ${input:port}",
+      "problemMatcher": []
+    },
+    {
+      "label": "Grbl : restaurer le firmware d'origine",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File Software/firmware/grbl.ps1 restore -Port ${input:port}",
+      "problemMatcher": []
+    },
+    {
+      "label": "Grbl : envoyer les reglages $$",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File Software/firmware/grbl.ps1 settings -Port ${input:port}",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    { "id": "port", "type": "promptString", "description": "Port serie de la carte", "default": "COM5" }
+  ]
+}
