@@ -1,0 +1,241 @@
+From c65b25782dc35db8626274ffe32b0c6c18c2df6a Mon Sep 17 00:00:00 2001
+From: CNC atelier <pi@cnc>
+Date: Fri, 11 Dec 2026 21:59:24 +0100
+Subject: [PATCH] CNC atelier : carte tout-en-un (Y/Z permutes, fins de course
+ sur PB4, homing Z/X/Y), anti-rebond, plancher PWM 26, rampe broche 3 s,
+ reglages machine par defaut
+
+---
+ grbl/config.h          | 35 +++++++++++++++++++++++++++++------
+ grbl/cpu_map.h         | 36 +++++++++++++++++++++++++++---------
+ grbl/defaults.h        | 39 +++++++++++++++++++++++++++++++++++++++
+ grbl/spindle_control.c | 26 ++++++++++++++++++++++++++
+ 4 files changed, 121 insertions(+), 15 deletions(-)
+
+diff --git a/grbl/config.h b/grbl/config.h
+index f48d958..91e68ae 100644
+--- a/grbl/config.h
++++ b/grbl/config.h
+@@ -34,9 +34,16 @@
+ // NOTE: OEMs can avoid the need to maintain/update the defaults.h and cpu_map.h files and use only
+ // one configuration file by placing their specific defaults and pin map at the bottom of this file.
+ // If doing so, simply comment out these two defines and see instructions below.
+-#define DEFAULTS_GENERIC
++#define DEFAULTS_CNC_ATELIER // CNC atelier : reglages de la machine (defaults.h), appliques apres un effacement de l'EEPROM
+ #define CPU_MAP_ATMEGA328P // Arduino Uno CPU
+ 
++// CNC atelier : carte Grbl tout-en-un actuelle (ATmega328P + CH340).
++//  - STEP/DIR de Y et Z permutes : la commande Z sort sur Y-MOT + Y2-MOT (2 moteurs Z), Y sur Z-MOT.
++//  - PB1 (D9) et PB2 (D10) sont reliees au +5 V sur cette carte : les 3 fins de course partagent PB4 (D12),
++//    donc un axe par cycle de homing et LIMITS_TWO_SWITCHES_ON_AXES.
++// Commenter pour un Arduino Uno standard (brochage d'origine de Grbl).
++#define CNC_CARTE_TOUT_EN_UN
++
+ // Serial baud rate
+ // #define BAUD_RATE 230400
+ #define BAUD_RATE 115200
+@@ -103,8 +110,13 @@
+ // will not be affected by pin sharing.
+ // NOTE: Defaults are set for a traditional 3-axis CNC machine. Z-axis first to clear, followed by X & Y.
+ #define HOMING_CYCLE_0 (1<<Z_AXIS)                // REQUIRED: First move Z to clear workspace.
+-#define HOMING_CYCLE_1 ((1<<X_AXIS)|(1<<Y_AXIS))  // OPTIONAL: Then move X,Y at the same time.
+-// #define HOMING_CYCLE_2                         // OPTIONAL: Uncomment and add axes mask to enable
++#ifdef CNC_CARTE_TOUT_EN_UN
++  #define HOMING_CYCLE_1 (1<<X_AXIS)              // CNC atelier : fins de course partagees sur PB4, X seul
++  #define HOMING_CYCLE_2 (1<<Y_AXIS)              // CNC atelier : puis Y seul
++#else
++  #define HOMING_CYCLE_1 ((1<<X_AXIS)|(1<<Y_AXIS))  // OPTIONAL: Then move X,Y at the same time.
++  // #define HOMING_CYCLE_2                         // OPTIONAL: Uncomment and add axes mask to enable
++#endif
+ 
+ // NOTE: The following are two examples to setup homing for 2-axis machines.
+ // #define HOMING_CYCLE_0 ((1<<X_AXIS)|(1<<Y_AXIS))  // NOT COMPATIBLE WITH COREXY: Homes both X-Y in one cycle. 
+@@ -152,7 +164,9 @@
+ // alarm out and force the user to manually disengage the limit switch. Otherwise, if you have one
+ // limit switch for each axis, don't enable this option. By keeping it disabled, you can perform a
+ // homing cycle while on the limit switch and not have to move the machine off of it.
+-// #define LIMITS_TWO_SWITCHES_ON_AXES
++#ifdef CNC_CARTE_TOUT_EN_UN
++  #define LIMITS_TWO_SWITCHES_ON_AXES // CNC atelier : broche partagee, refuse le homing si un capteur est deja actif
++#endif
+ 
+ // Allows GRBL to track and report gcode line numbers.  Enabling this means that the planning buffer
+ // goes from 16 to 15 to make room for the additional line number data in the plan_block_t struct
+@@ -347,7 +361,16 @@
+ // in mind that you will begin to lose PWM resolution with increased minimum PWM values, since you have less
+ // and less range over the total 255 PWM levels to signal different spindle speeds.
+ // NOTE: Compute duty cycle at the minimum PWM by this equation: (% duty cycle)=(SPINDLE_PWM_MIN_VALUE/255)*100
+-// #define SPINDLE_PWM_MIN_VALUE 5 // Default disabled. Uncomment to enable. Must be greater than zero. Integer (1-255).
++// CNC atelier : plancher 10 % (26/255) a S = $31 (2000) ; le RS775 ne demarre pas en dessous.
++#define SPINDLE_PWM_MIN_VALUE 26 // Default disabled. Uncomment to enable. Must be greater than zero. Integer (1-255).
++
++// CNC atelier : montee progressive de la broche (appel de courant du RS775, alimentation 120 W).
++// Toute hausse de S par le G-code (M3/M4, changement de S) se fait en rampe depuis la sortie actuelle :
++// SPINDLE_RAMP_TIME_MS pour aller de 0 a 100 % du PWM, par paliers de SPINDLE_RAMP_STEP_MS. Grbl attend
++// la fin de la rampe avant de bouger. Les baisses, M5, reset, alarmes et corrections de vitesse en temps
++// reel restent instantanes. Commenter pour desactiver (broche sur VFD : le variateur fait sa propre rampe).
++#define SPINDLE_RAMP_TIME_MS 3000
++#define SPINDLE_RAMP_STEP_MS 20
+ 
+ // By default on a 328p(Uno), Grbl combines the variable spindle PWM and the enable into one pin to help
+ // preserve I/O pins. For certain setups, these may need to be separate pins. This configure option uses
+@@ -469,7 +492,7 @@
+ // electrical interference on the signal cables from external sources. It's recommended to first
+ // use shielded signal cables with their shielding connected to ground (old USB/computer cables 
+ // work well and are cheap to find) and wire in a low-pass circuit into each limit pin.
+-// #define ENABLE_SOFTWARE_DEBOUNCE // Default disabled. Uncomment to enable.
++#define ENABLE_SOFTWARE_DEBOUNCE // Default disabled. Uncomment to enable. (CNC atelier : contre les fausses alarmes dues a la broche)
+ 
+ // Configures the position after a probing cycle during Grbl's check mode. Disabled sets
+ // the position to the probe target, when enabled sets the position to the start position.
+diff --git a/grbl/cpu_map.h b/grbl/cpu_map.h
+index 9f43a3f..3b935cb 100644
+--- a/grbl/cpu_map.h
++++ b/grbl/cpu_map.h
+@@ -37,16 +37,26 @@
+   #define STEP_DDR        DDRD
+   #define STEP_PORT       PORTD
+   #define X_STEP_BIT      2  // Uno Digital Pin 2
+-  #define Y_STEP_BIT      3  // Uno Digital Pin 3
+-  #define Z_STEP_BIT      4  // Uno Digital Pin 4
++  #ifdef CNC_CARTE_TOUT_EN_UN
++    #define Y_STEP_BIT    4  // CNC atelier : D4, permute avec Z (Y-MOT/Y2-MOT pilotent Z)
++    #define Z_STEP_BIT    3  // CNC atelier : D3, permute avec Y
++  #else
++    #define Y_STEP_BIT    3  // Uno Digital Pin 3
++    #define Z_STEP_BIT    4  // Uno Digital Pin 4
++  #endif
+   #define STEP_MASK       ((1<<X_STEP_BIT)|(1<<Y_STEP_BIT)|(1<<Z_STEP_BIT)) // All step bits
+ 
+   // Define step direction output pins. NOTE: All direction pins must be on the same port.
+   #define DIRECTION_DDR     DDRD
+   #define DIRECTION_PORT    PORTD
+   #define X_DIRECTION_BIT   5  // Uno Digital Pin 5
+-  #define Y_DIRECTION_BIT   6  // Uno Digital Pin 6
+-  #define Z_DIRECTION_BIT   7  // Uno Digital Pin 7
++  #ifdef CNC_CARTE_TOUT_EN_UN
++    #define Y_DIRECTION_BIT 7  // CNC atelier : D7, permute avec Z
++    #define Z_DIRECTION_BIT 6  // CNC atelier : D6, permute avec Y
++  #else
++    #define Y_DIRECTION_BIT 6  // Uno Digital Pin 6
++    #define Z_DIRECTION_BIT 7  // Uno Digital Pin 7
++  #endif
+   #define DIRECTION_MASK    ((1<<X_DIRECTION_BIT)|(1<<Y_DIRECTION_BIT)|(1<<Z_DIRECTION_BIT)) // All direction bits
+ 
+   // Define stepper driver enable/disable output pin.
+@@ -60,12 +70,20 @@
+   #define LIMIT_DDR        DDRB
+   #define LIMIT_PIN        PINB
+   #define LIMIT_PORT       PORTB
+-  #define X_LIMIT_BIT      1  // Uno Digital Pin 9
+-  #define Y_LIMIT_BIT      2  // Uno Digital Pin 10
+-  #ifdef VARIABLE_SPINDLE // Z Limit pin and spindle enabled swapped to access hardware PWM on Pin 11.
+-    #define Z_LIMIT_BIT	   4 // Uno Digital Pin 12
++  #ifdef CNC_CARTE_TOUT_EN_UN
++    // CNC atelier : PB1 et PB2 reliees au +5 V sur la carte ; seule PB4 (D12, rappel 10 k RA4,
++    // pastille 5 au dos) est utilisable. Les 3 fins de course la partagent (diodes, sorties push-pull H206).
++    #define X_LIMIT_BIT    4  // Uno Digital Pin 12 (partagee)
++    #define Y_LIMIT_BIT    4  // Uno Digital Pin 12 (partagee)
++    #define Z_LIMIT_BIT    4  // Uno Digital Pin 12 (partagee)
+   #else
+-    #define Z_LIMIT_BIT    3  // Uno Digital Pin 11
++    #define X_LIMIT_BIT    1  // Uno Digital Pin 9
++    #define Y_LIMIT_BIT    2  // Uno Digital Pin 10
++    #ifdef VARIABLE_SPINDLE // Z Limit pin and spindle enabled swapped to access hardware PWM on Pin 11.
++      #define Z_LIMIT_BIT  4 // Uno Digital Pin 12
++    #else
++      #define Z_LIMIT_BIT  3  // Uno Digital Pin 11
++    #endif
+   #endif
+   #if !defined(ENABLE_DUAL_AXIS)
+     #define LIMIT_MASK     ((1<<X_LIMIT_BIT)|(1<<Y_LIMIT_BIT)|(1<<Z_LIMIT_BIT)) // All limit bits
+diff --git a/grbl/defaults.h b/grbl/defaults.h
+index 2e46130..25afb53 100644
+--- a/grbl/defaults.h
++++ b/grbl/defaults.h
+@@ -27,6 +27,45 @@
+ 
+ #ifndef defaults_h
+ 
++#ifdef DEFAULTS_CNC_ATELIER
++  // CNC atelier, carte tout-en-un + TMC2209 en 1/8, vis TR8x2 (reglages du 2026-12-11, voir le README du projet).
++  // Appliques au premier demarrage apres le passage de 0.9j a 1.1h, et apres tout effacement de l'EEPROM.
++  #define DEFAULT_X_STEPS_PER_MM 800.0
++  #define DEFAULT_Y_STEPS_PER_MM 800.0
++  #define DEFAULT_Z_STEPS_PER_MM 800.0
++  #define DEFAULT_X_MAX_RATE 2500.0 // mm/min (~33 kpas/s, limite de l'ATmega328P)
++  #define DEFAULT_Y_MAX_RATE 2500.0 // mm/min
++  #define DEFAULT_Z_MAX_RATE 1500.0 // mm/min
++  #define DEFAULT_X_ACCELERATION (400.0*60*60) // 400 mm/s^2
++  #define DEFAULT_Y_ACCELERATION (300.0*60*60) // 300 mm/s^2
++  #define DEFAULT_Z_ACCELERATION (200.0*60*60) // 200 mm/s^2
++  #define DEFAULT_X_MAX_TRAVEL 300.0 // mm
++  #define DEFAULT_Y_MAX_TRAVEL 300.0 // mm
++  #define DEFAULT_Z_MAX_TRAVEL 200.0 // mm
++  #define DEFAULT_SPINDLE_RPM_MAX 20000.0 // rpm : RS775 a vide sous 24 V = 100 % PWM
++  #define DEFAULT_SPINDLE_RPM_MIN 2000.0 // rpm : = SPINDLE_PWM_MIN_VALUE (10 %)
++  #define DEFAULT_STEP_PULSE_MICROSECONDS 10
++  #define DEFAULT_STEPPING_INVERT_MASK 0
++  #define DEFAULT_DIRECTION_INVERT_MASK 2 // Y inverse (TMC2209)
++  #define DEFAULT_STEPPER_IDLE_LOCK_TIME 255 // moteurs toujours alimentes (Z descendrait sous son poids)
++  #define DEFAULT_STATUS_REPORT_MASK 1 // MPos
++  #define DEFAULT_JUNCTION_DEVIATION 0.01 // mm
++  #define DEFAULT_ARC_TOLERANCE 0.002 // mm
++  #define DEFAULT_REPORT_INCHES 0 // false
++  #define DEFAULT_INVERT_ST_ENABLE 0 // false
++  #define DEFAULT_INVERT_LIMIT_PINS 0 // false (H206 : 5 V libre, 0 V obstruee)
++  #define DEFAULT_SOFT_LIMIT_ENABLE 1 // true
++  #define DEFAULT_HARD_LIMIT_ENABLE 1  // true
++  #define DEFAULT_INVERT_PROBE_PIN 0 // false
++  #define DEFAULT_LASER_MODE 0 // false
++  #define DEFAULT_HOMING_ENABLE 1  // true
++  #define DEFAULT_HOMING_DIR_MASK 1 // X vers X-, Y et Z vers +
++  #define DEFAULT_HOMING_FEED_RATE 50.0 // mm/min
++  #define DEFAULT_HOMING_SEEK_RATE 500.0 // mm/min
++  #define DEFAULT_HOMING_DEBOUNCE_DELAY 25 // msec (0-65k)
++  #define DEFAULT_HOMING_PULLOFF 1.0 // mm
++#endif
++
+ #ifdef DEFAULTS_GENERIC
+   // Grbl generic default settings. Should work across different machines.
+   #define DEFAULT_X_STEPS_PER_MM 250.0
+diff --git a/grbl/spindle_control.c b/grbl/spindle_control.c
+index 550b752..66e0625 100644
+--- a/grbl/spindle_control.c
++++ b/grbl/spindle_control.c
+@@ -278,6 +278,32 @@ void spindle_stop()
+   {
+     if (sys.state == STATE_CHECK_MODE) { return; }
+     protocol_buffer_synchronize(); // Empty planner buffer to ensure spindle is set when programmed.
++    #ifdef SPINDLE_RAMP_TIME_MS
++      // CNC atelier : montee progressive du PWM depuis la valeur actuelle (0 si la sortie est coupee),
++      // a 100 % en SPINDLE_RAMP_TIME_MS. La rampe passe sous SPINDLE_PWM_MIN_VALUE pour partir de 0.
++      if ((state != SPINDLE_DISABLE) && (rpm > 0.0) && bit_isfalse(settings.flags, BITFLAG_LASER_MODE)) {
++        uint8_t pwm_target = spindle_compute_pwm_value(rpm);
++        uint8_t pwm_start = 0;
++        if (SPINDLE_TCCRA_REGISTER & (1<<SPINDLE_COMB_BIT)) { pwm_start = SPINDLE_OCR_REGISTER; }
++        if (pwm_target > pwm_start) {
++          #if !defined(USE_SPINDLE_DIR_AS_ENABLE_PIN) && !defined(ENABLE_DUAL_AXIS)
++            if (state == SPINDLE_ENABLE_CW) { SPINDLE_DIRECTION_PORT &= ~(1<<SPINDLE_DIRECTION_BIT); }
++            else { SPINDLE_DIRECTION_PORT |= (1<<SPINDLE_DIRECTION_BIT); }
++          #endif
++          uint16_t t = 0;
++          for (;;) {
++            t += SPINDLE_RAMP_STEP_MS;
++            uint16_t pwm = pwm_start + (uint16_t)(((uint32_t)SPINDLE_PWM_MAX_VALUE*t)/SPINDLE_RAMP_TIME_MS);
++            if (pwm >= pwm_target) { break; }
++            spindle_set_speed((uint8_t)pwm);
++            sys.spindle_speed = (settings.rpm_max*pwm)/SPINDLE_PWM_MAX_VALUE; // Pour le rapport d'etat (FS:).
++            protocol_execute_realtime(); // Reset, rapports d'etat et pause pendant la rampe.
++            if (sys.abort) { return; }
++            delay_ms(SPINDLE_RAMP_STEP_MS);
++          }
++        }
++      }
++    #endif
+     spindle_set_state(state,rpm);
+   }
+ #else
+-- 
+2.47.3
+
