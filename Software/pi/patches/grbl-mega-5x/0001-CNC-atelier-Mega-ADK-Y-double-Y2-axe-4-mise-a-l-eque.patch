@@ -1,0 +1,160 @@
+From 1310557eaa8ff63e6329df85f097440eb1798788 Mon Sep 17 00:00:00 2001
+From: atelier <atelier@cnc>
+Date: Mon, 14 Dec 2026 15:51:25 +0100
+Subject: [PATCH 1/3] CNC atelier : Mega ADK, Y double (Y2 = axe 4, mise a l
+ equerre au homing), broche VFD (D4 marche, PWM D8 lineaire 0-24000, plancher
+ 6000), attente des rampes du variateur, reglages de banc d essai
+---
+ grbl/config.h          | 30 +++++++++++++++++++++---------
+ grbl/defaults.h        |  8 ++++----
+ grbl/spindle_control.c | 23 +++++++++++++++++++++++
+ 3 files changed, 48 insertions(+), 13 deletions(-)
+
+diff --git a/grbl/config.h b/grbl/config.h
+index 865e471..129b7b3 100644
+--- a/grbl/config.h
++++ b/grbl/config.h
+@@ -52,8 +52,8 @@
+ // unpredictable behavior!
+ //----------------------------------------------------------------------
+ 
+-#define N_AXIS 5        // Number of axes (3 to 6)
+-#define N_AXIS_LINEAR 3 // Number of linears axis, must be <= N_AXIS
++#define N_AXIS 4        // CNC atelier : X, Y, Z + Y2 (2e moteur Y, clone de Y)
++#define N_AXIS_LINEAR 4 // CNC atelier : les 4 axes sont lineaires
+ 
+ // Axis indexing and names
+ #define AXIS_1 0        // Axis indexing value. Must start with 0 and be continuous.
+@@ -67,7 +67,7 @@
+ #endif
+ #if N_AXIS > 3
+   #define AXIS_4 3
+-  #define AXIS_4_NAME 'A' // Letter of axis number 4
++  #define AXIS_4_NAME 'Y' // CNC atelier : 2e moteur Y (sortie E0 RAMPS : STEP D26, DIR D28, EN D24 ; fin de course D42)
+ #endif
+ #if N_AXIS > 4
+   #define AXIS_5 4
+@@ -87,8 +87,8 @@
+ // Uncomment to enable sorting of axis values by axis_names rather than by axis number. Default disabled.
+ // If this option is enabled, the sorting order will be X, Y, Z, U, V, W, A, B, C, D, E & H 
+ // as defined below.
+-//#define SORT_REPORT_BY_AXIS_NAME
+-//#define AXIS_NAME_SORT_ORDER {'X', 'Y', 'Z', 'U', 'V', 'W', 'A', 'B', 'C', 'D', 'E', 'H'}
++#define SORT_REPORT_BY_AXIS_NAME // CNC atelier : rapport X,Y,Z pour CNCjs
++#define AXIS_NAME_SORT_ORDER {'X', 'Y', 'Z', 'U', 'V', 'W', 'A', 'B', 'C', 'D', 'E', 'H'}
+ 
+ #ifdef SORT_REPORT_BY_AXIS_NAME
+   #ifndef AXIS_NAME_SORT_ORDER
+@@ -99,7 +99,7 @@
+ // By default, Grbl report all values of each axis. When cloning axis with more than one axis with
+ // the same name, Grbl reports the values several times for the same axis_name if it is cloned.
+ // Uncomment to enable report of axis values only one time by axis_names in case of clones axis.
+-//#define REPORT_VALUE_FOR_AXIS_NAME_ONCE
++#define REPORT_VALUE_FOR_AXIS_NAME_ONCE // CNC atelier : Y2 n'apparait pas dans les rapports
+ 
+ #ifdef REPORT_VALUE_FOR_AXIS_NAME_ONCE
+   #ifndef SORT_REPORT_BY_AXIS_NAME
+@@ -239,8 +239,11 @@
+ // will not be affected by pin sharing.
+ // NOTE: Defaults are set for a traditional 3-axis CNC machine. Z-axis first to clear, followed by X & Y.
+ #if N_AXIS == 4 // 4 axis : homing
+-  #define HOMING_CYCLE_0 (1<<AXIS_3) // Home Z axis first to clear workspace.
+-  #define HOMING_CYCLE_1 ((1<<AXIS_1)|(1<<AXIS_2))     // OPTIONAL: uncomment to move X,Y at the same time.
++  // CNC atelier : Z, puis X, puis Y et Y2 ensemble. Chaque moteur Y s'arrete sur sa propre fourche :
++  // le portique est remis d'equerre a chaque homing.
++  #define HOMING_CYCLE_0 (1<<AXIS_3)
++  #define HOMING_CYCLE_1 (1<<AXIS_1)
++  #define HOMING_CYCLE_2 ((1<<AXIS_2)|(1<<AXIS_4))
+   //#define HOMING_CYCLE_1 (1<<AXIS_1) // Home X axis  // OPTIONAL: uncomment to move only X at a time.
+   //#define HOMING_CYCLE_2 (1<<AXIS_2) // Home Y axis  // OPTIONAL: uncomment to move only Y at a time.
+   //#define HOMING_CYCLE_3 (1<<AXIS_4) // Home 4th axis (A)
+@@ -509,6 +512,7 @@
+ // in mind that you will begin to lose PWM resolution with increased minimum PWM values, since you have less
+ // and less range over the total 255 PWM levels to signal different spindle speeds.
+ // NOTE: Compute duty cycle at the minimum PWM by this equation: (% duty cycle)=(SPINDLE_PWM_MIN_VALUE/255)*100
++#define SPINDLE_PWM_MIN_VALUE 256 // CNC atelier (VFD) : 256/1024 = 25 % = 2,5 V = 100 Hz = 6000 tr/min = $31 : echelle lineaire 0-24000.
+ // #define SPINDLE_PWM_MIN_VALUE 5 // Default disabled. Uncomment to enable. Must be greater than zero. Integer (1-255).
+ 
+ // Alters the behavior of the spindle enable pin. By default, Grbl will not disable the enable pin if
+@@ -516,7 +520,15 @@
+ // to know if the spindle is active and use it as an additional control input. However, in some use cases,
+ // a user may want the enable pin to disable with a zero spindle speed and re-enable when spindle speed is
+ // greater than zero. This option does that.
+-// #define SPINDLE_ENABLE_OFF_WITH_ZERO_SPEED // Default disabled. Uncomment to enable.
++#define SPINDLE_ENABLE_OFF_WITH_ZERO_SPEED // CNC atelier (VFD) : S0 coupe aussi la marche (D4 -> X1).
++
++// CNC atelier (VFD) : apres un changement de vitesse de broche, Grbl attend que le variateur ait fini sa rampe
++// avant de continuer. Attente = temps de rampe pleine echelle x part de l'echelle parcourue + marge.
++// SPINDLE_SPINUP_TIME_MS = F0.12 du HS320 (0 -> 400 Hz), SPINDLE_SPINDOWN_TIME_MS = F0.13 (400 Hz -> 0).
++// Les arrets par reset, alarme ou arret d'urgence n'attendent pas.
++#define SPINDLE_SPINUP_TIME_MS   8000
++#define SPINDLE_SPINDOWN_TIME_MS 12000
++#define SPINDLE_SPEED_MARGIN_MS  1000
+ 
+ // With this enabled, Grbl sends back an echo of the line it has received, which has been pre-parsed (spaces
+ // removed, capitalized letters, no comments) and is to be immediately executed by Grbl. Echoes will not be
+diff --git a/grbl/defaults.h b/grbl/defaults.h
+index 2c5303f..4b42b04 100644
+--- a/grbl/defaults.h
++++ b/grbl/defaults.h
+@@ -147,8 +147,8 @@
+         #define DEFAULT_AXIS6_MAX_TRAVEL DEFAULT_AXIS5_MAX_TRAVEL
+       #endif
+     #endif
+-    #define DEFAULT_SPINDLE_RPM_MAX 12000 // rpm
+-    #define DEFAULT_SPINDLE_RPM_MIN 550.0 // rpm
++    #define DEFAULT_SPINDLE_RPM_MAX 24000.0 // CNC atelier : HTZ80 a 400 Hz = 10 V sur AVI
++    #define DEFAULT_SPINDLE_RPM_MIN 6000.0 // CNC atelier : 100 Hz, plancher (= SPINDLE_PWM_MIN_VALUE)
+     #ifdef SEPARATE_SPINDLE_LASER_PIN
+       #define DEFAULT_LASER_MAX 100
+       #define DEFAULT_LASER_MIN 1
+@@ -172,11 +172,11 @@
+     #define DEFAULT_REPORT_INCHES 0 // false
+     #define DEFAULT_INVERT_ST_ENABLE 0 // false
+     #define DEFAULT_INVERT_LIMIT_PINS 0 // false
+-    #define DEFAULT_SOFT_LIMIT_ENABLE 1 // true
++    #define DEFAULT_SOFT_LIMIT_ENABLE 0 // CNC atelier : banc d'essai sans fins de course, a activer ensuite
+     #define DEFAULT_HARD_LIMIT_ENABLE 0 // false
+     #define DEFAULT_INVERT_PROBE_PIN 0 // false
+     #define DEFAULT_LASER_MODE 0 // false
+-    #define DEFAULT_HOMING_ENABLE 1 // true
++    #define DEFAULT_HOMING_ENABLE 0 // CNC atelier : banc d'essai sans fins de course, a activer ensuite
+     #define DEFAULT_HOMING_DIR_MASK 0 // move positive dir
+     #define DEFAULT_HOMING_FEED_RATE 25.0 // mm/min
+     #define DEFAULT_HOMING_SEEK_RATE 250.0 // mm/min
+diff --git a/grbl/spindle_control.c b/grbl/spindle_control.c
+index 0915952..1ca7817 100644
+--- a/grbl/spindle_control.c
++++ b/grbl/spindle_control.c
+@@ -309,5 +309,28 @@ void spindle_sync(uint8_t state, float rpm)
+ {
+   if (sys.state == STATE_CHECK_MODE) { return; }
+   protocol_buffer_synchronize(); // Empty planner buffer to ensure spindle is set when programmed.
++  #ifdef SPINDLE_SPINUP_TIME_MS
++    // CNC atelier (VFD) : valeur PWM avant et apres, pour attendre la fin de la rampe du variateur.
++    uint16_t pwm_avant = 0;
++    if (SPINDLE_TCCRA_REGISTER & (1<<SPINDLE_COMB_BIT)) { pwm_avant = SPINDLE_OCR_REGISTER; }
++  #endif
+   spindle_set_state(state,rpm);
++  #ifdef SPINDLE_SPINUP_TIME_MS
++    if (bit_istrue(settings.flags,BITFLAG_LASER_MODE)) { return; }
++    uint16_t pwm_apres = 0;
++    if (SPINDLE_TCCRA_REGISTER & (1<<SPINDLE_COMB_BIT)) { pwm_apres = SPINDLE_OCR_REGISTER; }
++    uint32_t attente = 0;
++    if (pwm_apres > pwm_avant) {
++      attente = ((uint32_t)SPINDLE_SPINUP_TIME_MS*(pwm_apres-pwm_avant))/(uint16_t)SPINDLE_PWM_MAX_VALUE + SPINDLE_SPEED_MARGIN_MS;
++    } else if (pwm_apres < pwm_avant) {
++      attente = ((uint32_t)SPINDLE_SPINDOWN_TIME_MS*(pwm_avant-pwm_apres))/(uint16_t)SPINDLE_PWM_MAX_VALUE + SPINDLE_SPEED_MARGIN_MS;
++    }
++    while (attente > 0) {
++      uint16_t pas = (attente > 20) ? 20 : attente;
++      delay_ms(pas);
++      attente -= pas;
++      protocol_execute_realtime(); // Reset, rapports d'etat et pause pendant l'attente.
++      if (sys.abort) { return; }
++    }
++  #endif
+ }
+-- 
+2.47.3
+
