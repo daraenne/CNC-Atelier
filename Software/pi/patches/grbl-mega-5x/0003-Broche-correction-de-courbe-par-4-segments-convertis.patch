@@ -1,0 +1,83 @@
+From 1a9dba9b43f8eac43dd3e0eb9ac886e9684ba9de Mon Sep 17 00:00:00 2001
+From: atelier <atelier@cnc>
+Date: Mon, 14 Dec 2026 19:03:50 +0100
+Subject: [PATCH 3/3] Broche : correction de courbe par 4 segments
+ (convertisseur 0-10 V a 4N35 mesure), plancher PWM 206, marge d attente 3 s
+---
+ grbl/config.h | 39 ++++++++++++++++++++++-----------------
+ 1 file changed, 22 insertions(+), 17 deletions(-)
+
+diff --git a/grbl/config.h b/grbl/config.h
+index 129b7b3..8b2a34c 100644
+--- a/grbl/config.h
++++ b/grbl/config.h
+@@ -512,7 +512,7 @@
+ // in mind that you will begin to lose PWM resolution with increased minimum PWM values, since you have less
+ // and less range over the total 255 PWM levels to signal different spindle speeds.
+ // NOTE: Compute duty cycle at the minimum PWM by this equation: (% duty cycle)=(SPINDLE_PWM_MIN_VALUE/255)*100
+-#define SPINDLE_PWM_MIN_VALUE 256 // CNC atelier (VFD) : 256/1024 = 25 % = 2,5 V = 100 Hz = 6000 tr/min = $31 : echelle lineaire 0-24000.
++#define SPINDLE_PWM_MIN_VALUE 206 // CNC atelier (VFD) : PWM du modele a S6000 (= RPM_MIN = $31), voir ENABLE_PIECEWISE_LINEAR_SPINDLE.
+ // #define SPINDLE_PWM_MIN_VALUE 5 // Default disabled. Uncomment to enable. Must be greater than zero. Integer (1-255).
+ 
+ // Alters the behavior of the spindle enable pin. By default, Grbl will not disable the enable pin if
+@@ -528,7 +528,7 @@
+ // Les arrets par reset, alarme ou arret d'urgence n'attendent pas.
+ #define SPINDLE_SPINUP_TIME_MS   8000
+ #define SPINDLE_SPINDOWN_TIME_MS 12000
+-#define SPINDLE_SPEED_MARGIN_MS  1000
++#define SPINDLE_SPEED_MARGIN_MS  3000 // filtre 10 kOhm / 100 uF : ~3 s pour se stabiliser
+ 
+ // With this enabled, Grbl sends back an echo of the line it has received, which has been pre-parsed (spaces
+ // removed, capitalized letters, no comments) and is to be immediately executed by Grbl. Echoes will not be
+@@ -758,7 +758,7 @@
+ // Enables a piecewise linear model of the spindle PWM/speed output. Requires a solution by the
+ // 'fit_nonlinear_spindle.py' script in the /doc/script folder of the repo. See file comments
+ // on how to gather spindle data and run the script to generate a solution.
+-// #define ENABLE_PIECEWISE_LINEAR_SPINDLE  // Default disabled. Uncomment to enable.
++#define ENABLE_PIECEWISE_LINEAR_SPINDLE  // CNC atelier : corrige la courbe du convertisseur 0-10 V a 4N35 (mesures du 2026-12-14)
+ // ENABLE_PIECEWISE_LINEAR_SPINDLE is not compatible with the SEPARATE_SPINDLE_LASER_PIN option
+ #ifdef ENABLE_PIECEWISE_LINEAR_SPINDLE
+   #ifdef SEPARATE_SPINDLE_LASER_PIN
+@@ -771,20 +771,25 @@
+ // the 'fit_nonlinear_spindle.py' script solution. Used only when ENABLE_PIECEWISE_LINEAR_SPINDLE
+ // is enabled. Make sure the constant values are exactly the same as the script solution.
+ // NOTE: When N_PIECES < 4, unused RPM_LINE and RPM_POINT defines are not required and omitted.
+-#define N_PIECES 4  // Integer (1-4). Number of piecewise lines used in script solution.
+-#define RPM_MAX  11686.4  // Max RPM of model. $30 > RPM_MAX will be limited to RPM_MAX.
+-#define RPM_MIN  202.5    // Min RPM of model. $31 < RPM_MIN will be limited to RPM_MIN.
+-#define RPM_POINT12  6145.4  // Used N_PIECES >=2. Junction point between lines 1 and 2.
+-#define RPM_POINT23  9627.8  // Used N_PIECES >=3. Junction point between lines 2 and 3.
+-#define RPM_POINT34  10813.9 // Used N_PIECES = 4. Junction point between lines 3 and 4.
+-#define RPM_LINE_A1  3.197101e-03  // Used N_PIECES >=1. A and B constants of line 1.
+-#define RPM_LINE_B1  -3.526076e-1
+-#define RPM_LINE_A2  1.722950e-2   // Used N_PIECES >=2. A and B constants of line 2.
+-#define RPM_LINE_B2  8.588176e+01
+-#define RPM_LINE_A3  5.901518e-02  // Used N_PIECES >=3. A and B constants of line 3.
+-#define RPM_LINE_B3  4.881851e+02
+-#define RPM_LINE_A4  1.203413e-01  // Used N_PIECES = 4. A and B constants of line 4.
+-#define RPM_LINE_B4  1.151360e+03
++// CNC atelier : convertisseur 4N35 + 10 kOhm / 100 uF vers AVI du HS320 (charge ~27 kOhm), mesure au multimetre
++// le 2026-12-14 : PWM 25/37.5/50/62.5/75/87.5/100 % -> 2,173/3,120/4,011/4,850/5,640/6,388/7,049 V.
++// Modele V = 7,059 * d / (d + 0,756 (1 - d)) (ecart <= 17 mV), inverse pour V = 7,059 * S / 24000,
++// approche par 4 segments (erreur de vitesse < 0,5 %). Variateur : F6.01 = 70,5 % (7,05 V = 400 Hz).
++// SPINDLE_PWM_MIN_VALUE doit valoir le PWM du modele a RPM_MIN (206) : voir plus haut.
++#define N_PIECES 4
++#define RPM_MAX  24000.0
++#define RPM_MIN  6000.0
++#define RPM_POINT12  9500.0
++#define RPM_POINT23  13500.0
++#define RPM_POINT34  18500.0
++#define RPM_LINE_A1  3.802391e-02
++#define RPM_LINE_B1  2.203486e+01
++#define RPM_LINE_A2  4.138447e-02
++#define RPM_LINE_B2  5.396018e+01
++#define RPM_LINE_A3  4.604835e-02
++#define RPM_LINE_B3  1.169225e+02
++#define RPM_LINE_A4  5.255055e-02
++#define RPM_LINE_B4  2.372132e+02
+ 
+ 
+ /* ---------------------------------------------------------------------------------------
+-- 
+2.47.3
+

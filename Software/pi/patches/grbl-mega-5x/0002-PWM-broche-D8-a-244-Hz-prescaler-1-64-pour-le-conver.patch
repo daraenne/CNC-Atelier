@@ -1,0 +1,25 @@
+From eadab25199a97fbb706018a00e5337acef08533f Mon Sep 17 00:00:00 2001
+From: atelier <atelier@cnc>
+Date: Mon, 14 Dec 2026 17:53:51 +0100
+Subject: [PATCH 2/3] PWM broche D8 a 244 Hz (prescaler 1/64) pour le
+ convertisseur 0-10 V a optocoupleur 4N35
+---
+ grbl/cpu_map.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/grbl/cpu_map.h b/grbl/cpu_map.h
+index 3186e33..23c1273 100644
+--- a/grbl/cpu_map.h
++++ b/grbl/cpu_map.h
+@@ -345,7 +345,7 @@
+ 
+     // 1/8 Prescaler, 16-bit Fast PWM mode
+     #define SPINDLE_TCCRA_INIT_MASK ((1<<WGM40) | (1<<WGM41))
+-    #define SPINDLE_TCCRB_INIT_MASK ((1<<WGM42) | (1<<WGM43) | (1<<CS41))
++    #define SPINDLE_TCCRB_INIT_MASK ((1<<WGM42) | (1<<WGM43) | (1<<CS41) | (1<<CS40)) // CNC atelier : 1/64 -> 244 Hz (convertisseur 0-10 V a 4N35, lent)
+     #define SPINDLE_OCRA_REGISTER   OCR4A // 16-bit Fast PWM mode requires top reset value stored here.
+     #define SPINDLE_OCRA_TOP_VALUE  0x400 // PWM counter reset value. Should be the same as PWM_MAX_VALUE in hex.
+ 
+-- 
+2.47.3
+
