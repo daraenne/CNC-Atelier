@@ -390,6 +390,20 @@
       "sort_field": "Référence"
     },
     "bus_aliases": {
+      "DRV_NEMA": [
+        "PUL",
+        "DIR",
+        "ENA",
+        "EN_RS422"
+      ],
+      "FDC": [
+        "FDCX",
+        "FDCY1",
+        "FDCY2",
+        "FDCZ",
+        "FDCA",
+        "FDCB"
+      ],
       "ISO_UART": [
         "RX_RP2350",
         "TX_RP2350"
@@ -451,7 +465,7 @@
         "uuid": "c3d74688-cdc0-4c9e-b373-8f8e6498282a"
       }
     ],
-    "used_designators": "#PWR1-55,C1-26,D1-2,IC1-7,J1-10,L1,MH1-4,P1,PCB1,R1-16,SBREV1,SW1-2,TP1-3,U1-6,VARIANT1,X1,Y1",
+    "used_designators": "#PWR1-88,C1-46,D1-12,FB1,IC1-7,J1-16,JP1-7,L1,MH1-4,P1,PCB1,R1-103,SBREV1,SW1-2,TP1-3,U1-10,VARIANT1,X1,Y1",
     "variants": []
   },
   "sheets": [
@@ -474,6 +488,10 @@
     [
       "6274cc86-1189-42f3-93da-42bd8549c152",
       "CTRL Diff"
+    ],
+    [
+      "7d6b3a2a-960c-4a98-98da-ec1763012fff",
+      "ES 24V"
     ]
   ],
   "text_variables": {},
