@@ -1,0 +1,4339 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "267180cf-7395-4154-8046-3ce3ea656d29")
+	(paper "A4")
+	(lib_symbols
+		(symbol "AM26C31QDR:AM26C31QDR"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "IC"
+				(at 21.59 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Value" "AM26C31QDR"
+				(at 21.59 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Footprint" "SOIC127P600X175-16N"
+				(at 21.59 -94.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Datasheet" ""
+				(at 21.59 -194.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Description" "Quadruple differential line driver"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Height" "1.75"
+				(at 21.59 -394.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Mouser Part Number" "595-AM26C31QDR"
+				(at 21.59 -494.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Texas-Instruments/AM26C31QDR?qs=LgZHeZZt5MWWpyu961WurA%3D%3D"
+				(at 21.59 -594.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Manufacturer_Name" "Texas Instruments"
+				(at 21.59 -694.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Manufacturer_Part_Number" "AM26C31QDR"
+				(at 21.59 -794.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(symbol "AM26C31QDR_1_1"
+				(rectangle
+					(start 5.08 2.54)
+					(end 20.32 -20.32)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at 0 0 0)
+					(length 5.08)
+					(name "1A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 0)
+					(length 5.08)
+					(name "1Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 0)
+					(length 5.08)
+					(name "1Z"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -7.62 0)
+					(length 5.08)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -10.16 0)
+					(length 5.08)
+					(name "2Z"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -12.7 0)
+					(length 5.08)
+					(name "2Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -15.24 0)
+					(length 5.08)
+					(name "2A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -17.78 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -17.78 180)
+					(length 5.08)
+					(name "3A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -15.24 180)
+					(length 5.08)
+					(name "3Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -12.7 180)
+					(length 5.08)
+					(name "3Z"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -10.16 180)
+					(length 5.08)
+					(name "~{G}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -7.62 180)
+					(length 5.08)
+					(name "4Z"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -5.08 180)
+					(length 5.08)
+					(name "4Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 -2.54 180)
+					(length 5.08)
+					(name "4A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.4 0 180)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "RJHSE538B:RJHSE538B"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 39.37 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Value" "RJHSE538B"
+				(at 39.37 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Footprint" "ControlleurCNC:RJHSE538B"
+				(at 39.37 -94.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Datasheet" "https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/rjhsex38x.pdf"
+				(at 39.37 -194.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Description" "Modular Jack - Right Angle, Input Output Connectors  8P8C, RA, Shield, With LEDs, 50.0in (1.27m), -55C ~ 85C"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Height" "13.843"
+				(at 39.37 -394.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Manufacturer_Name" "Amphenol Communications Solutions"
+				(at 39.37 -494.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Manufacturer_Part_Number" "RJHSE538B"
+				(at 39.37 -594.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Mouser Part Number" ""
+				(at 39.37 -694.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Mouser Price/Stock" ""
+				(at 39.37 -794.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Arrow Part Number" "RJHSE538B"
+				(at 39.37 -894.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Arrow Price/Stock" "https://www.arrow.com/en/products/rjhse538b/amphenol-fci?utm_currency=USD&region=nac"
+				(at 39.37 -994.92 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(symbol "RJHSE538B_1_1"
+				(rectangle
+					(start 5.08 2.54)
+					(end 38.1 -20.32)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at 0 0 0)
+					(length 5.08)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 0)
+					(length 5.08)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 0)
+					(length 5.08)
+					(name "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -7.62 0)
+					(length 5.08)
+					(name "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -10.16 0)
+					(length 5.08)
+					(name "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -12.7 0)
+					(length 5.08)
+					(name "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -15.24 0)
+					(length 5.08)
+					(name "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -17.78 0)
+					(length 5.08)
+					(name "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 43.18 0 180)
+					(length 5.08)
+					(name "A_GREEN/K_RED_RIGHT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 43.18 -2.54 180)
+					(length 5.08)
+					(name "A_RED/K_GREEN_RIGHT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 43.18 -5.08 180)
+					(length 5.08)
+					(name "A_GREEN/K_RED_LEFT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 43.18 -7.62 180)
+					(length 5.08)
+					(name "A_RED/K_GREEN_LEFT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 43.18 -15.24 180)
+					(length 5.08)
+					(name "MH1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 43.18 -17.78 180)
+					(length 5.08)
+					(name "MH2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:Earth"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Earth"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"Earth\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global ground gnd"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Earth_0_1"
+				(polyline
+					(pts
+						(xy -0.635 -1.905) (xy 0.635 -1.905)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.127 -2.54) (xy 0.127 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -1.27) (xy 0 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.27) (xy -1.27 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Earth_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(junction
+		(at 146.05 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "13686bcd-f272-4284-a6f5-90159d3661cc")
+	)
+	(junction
+		(at 146.05 87.63)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5f84c795-988c-40ea-aca8-5f4ecb4be060")
+	)
+	(junction
+		(at 146.05 135.89)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7cc36c35-8c26-442d-bace-bbbe1413bb60")
+	)
+	(junction
+		(at 146.05 184.15)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8d1859ba-b54e-4932-9fd2-2d55ff6b8c16")
+	)
+	(junction
+		(at 146.05 39.37)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9391382c-55df-40f7-92c0-96c228af34c0")
+	)
+	(junction
+		(at 146.05 111.76)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a96ccfe4-ef82-4b73-b448-2ce9d72e624a")
+	)
+	(junction
+		(at 146.05 160.02)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c470574c-33ed-441b-b834-331ac1058381")
+	)
+	(wire
+		(pts
+			(xy 146.05 87.63) (xy 146.05 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "19c9f893-55ab-4e76-a203-b99bba7405a4")
+	)
+	(wire
+		(pts
+			(xy 146.05 135.89) (xy 146.05 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2944b32a-b696-41b2-a070-38a2e609c212")
+	)
+	(wire
+		(pts
+			(xy 146.05 160.02) (xy 146.05 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53371b4a-07c3-4265-a27f-03457e824ecf")
+	)
+	(wire
+		(pts
+			(xy 146.05 184.15) (xy 146.05 181.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "77f62ce5-3cf3-4e5e-b651-217477dd9c43")
+	)
+	(wire
+		(pts
+			(xy 146.05 111.76) (xy 146.05 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91084ce5-c8da-41df-a459-78459099d25c")
+	)
+	(wire
+		(pts
+			(xy 146.05 63.5) (xy 146.05 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bb60f3c4-f05d-4a98-904e-a0c4709ed56a")
+	)
+	(wire
+		(pts
+			(xy 146.05 39.37) (xy 146.05 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1f25555-9e65-4095-9404-76ed41fc585c")
+	)
+	(symbol
+		(lib_id "RJHSE538B:RJHSE538B")
+		(at 102.87 166.37 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1fa65398-478b-44c9-aa7a-aff04719b04e")
+		(property "Reference" "J10"
+			(at 124.46 178.562 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "RJHSE538B"
+			(at 124.46 181.102 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "ControlleurCNC:RJHSE538B"
+			(at 142.24 261.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/rjhsex38x.pdf"
+			(at 142.24 361.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Modular Jack - Right Angle, Input Output Connectors  8P8C, RA, Shield, With LEDs, 50.0in (1.27m), -55C ~ 85C"
+			(at 102.87 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "13.843"
+			(at 142.24 561.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Amphenol Communications Solutions"
+			(at 142.24 661.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RJHSE538B"
+			(at 142.24 761.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" ""
+			(at 142.24 861.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 142.24 961.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Arrow Part Number" "RJHSE538B"
+			(at 142.24 1061.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Arrow Price/Stock" "https://www.arrow.com/en/products/rjhse538b/amphenol-fci?utm_currency=USD&region=nac"
+			(at 142.24 1161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "13"
+			(uuid "e2fd5c0d-309c-45bc-ad79-bd09f4a62d59")
+		)
+		(pin "7"
+			(uuid "af348360-73ba-412f-a6b8-4a389b943f12")
+		)
+		(pin "2"
+			(uuid "49ca6c92-45ba-4f71-8b9a-acdb51aa8b4c")
+		)
+		(pin "8"
+			(uuid "4f087523-b6b1-4f3b-a65f-aa99e2850caf")
+		)
+		(pin "4"
+			(uuid "0e9c893f-9b54-4ce0-98c0-bde2afbbb5a2")
+		)
+		(pin "12"
+			(uuid "e7269d89-2d17-4ce7-92af-fb482832b995")
+		)
+		(pin "11"
+			(uuid "d8a5ace3-1241-4caf-8f05-11d768315136")
+		)
+		(pin "3"
+			(uuid "8e6519cb-7c26-4f52-9b1d-cc89c1ca1364")
+		)
+		(pin "14"
+			(uuid "f1305c05-3f4d-47d4-93bf-6ace3e6ab120")
+		)
+		(pin "6"
+			(uuid "9e984cd7-c7ba-44e1-a874-107601efbc6c")
+		)
+		(pin "9"
+			(uuid "198ce689-e887-4d72-b757-50885a78a6d9")
+		)
+		(pin "10"
+			(uuid "cfb074b3-4deb-4116-bcd8-11f17ed8020c")
+		)
+		(pin "1"
+			(uuid "b254185f-7681-4c1d-a1e0-4ad1d8acb3c7")
+		)
+		(pin "5"
+			(uuid "80d1827b-13ab-4093-b174-7c09238c5b1b")
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a/6274cc86-1189-42f3-93da-42bd8549c152"
+					(reference "J10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RJHSE538B:RJHSE538B")
+		(at 102.87 118.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2a41ff02-68c0-4b54-a7e0-e16247593e70")
+		(property "Reference" "J8"
+			(at 124.46 130.302 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "RJHSE538B"
+			(at 124.46 132.842 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "ControlleurCNC:RJHSE538B"
+			(at 142.24 213.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/rjhsex38x.pdf"
+			(at 142.24 313.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Modular Jack - Right Angle, Input Output Connectors  8P8C, RA, Shield, With LEDs, 50.0in (1.27m), -55C ~ 85C"
+			(at 102.87 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "13.843"
+			(at 142.24 513.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Amphenol Communications Solutions"
+			(at 142.24 613.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RJHSE538B"
+			(at 142.24 713.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" ""
+			(at 142.24 813.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 142.24 913.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Arrow Part Number" "RJHSE538B"
+			(at 142.24 1013.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Arrow Price/Stock" "https://www.arrow.com/en/products/rjhse538b/amphenol-fci?utm_currency=USD&region=nac"
+			(at 142.24 1113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "13"
+			(uuid "b37b47a7-6add-4368-8f6d-2bc6e972f09d")
+		)
+		(pin "7"
+			(uuid "dab0fd53-5794-4574-9ac5-fb11d0e9b384")
+		)
+		(pin "2"
+			(uuid "da5b739b-2c0b-4f11-875c-87493a74f92b")
+		)
+		(pin "8"
+			(uuid "c6e881b3-9a4b-43b5-8333-bc30d2fbf706")
+		)
+		(pin "4"
+			(uuid "7319345c-4780-42be-855a-9fb60437ef48")
+		)
+		(pin "12"
+			(uuid "b9767839-d522-40a6-b262-f1c07e43ac84")
+		)
+		(pin "11"
+			(uuid "3757af94-440f-4d0c-8ce1-bf00f1e6c12a")
+		)
+		(pin "3"
+			(uuid "8c7542f1-44d3-4f7e-bfef-18b3ba7eb18b")
+		)
+		(pin "14"
+			(uuid "48792dfc-a920-4ec4-bdda-23ce9237c7df")
+		)
+		(pin "6"
+			(uuid "e9c5f8d0-f248-4f57-b366-db03ea8bc618")
+		)
+		(pin "9"
+			(uuid "6668c1a3-186b-4738-9541-0adc01553b39")
+		)
+		(pin "10"
+			(uuid "296162f0-4520-4579-9c0a-c8579659c780")
+		)
+		(pin "1"
+			(uuid "988c069b-43aa-44df-8c94-3e5da72215f6")
+		)
+		(pin "5"
+			(uuid "069f29ae-ef12-42cf-8d9c-2690a0d5bdab")
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a/6274cc86-1189-42f3-93da-42bd8549c152"
+					(reference "J8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:Earth")
+		(at 146.05 63.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2d374af8-b816-479a-ac07-d0bfcd666d42")
+		(property "Reference" "#PWR050"
+			(at 146.05 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Earth"
+			(at 150.876 64.516 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 146.05 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 146.05 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 146.05 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "253a0244-782b-4128-81cf-b306f064eef2")
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a/6274cc86-1189-42f3-93da-42bd8549c152"
+					(reference "#PWR050")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:Earth")
+		(at 146.05 184.15 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "308d20a2-bef8-491d-bc2c-7ca960340b2c")
+		(property "Reference" "#PWR055"
+			(at 146.05 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Earth"
+			(at 151.13 185.166 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 146.05 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 146.05 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 146.05 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6a0b2d0f-f202-4c70-a5ff-89662ae58bcb")
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a/6274cc86-1189-42f3-93da-42bd8549c152"
+					(reference "#PWR055")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RJHSE538B:RJHSE538B")
+		(at 102.87 21.59 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "325dfa5d-81b3-4a7f-8253-36c431494c15")
+		(property "Reference" "J4"
+			(at 124.46 33.782 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "RJHSE538B"
+			(at 124.46 36.322 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "ControlleurCNC:RJHSE538B"
+			(at 142.24 116.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/rjhsex38x.pdf"
+			(at 142.24 216.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Modular Jack - Right Angle, Input Output Connectors  8P8C, RA, Shield, With LEDs, 50.0in (1.27m), -55C ~ 85C"
+			(at 102.87 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "13.843"
+			(at 142.24 416.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Amphenol Communications Solutions"
+			(at 142.24 516.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RJHSE538B"
+			(at 142.24 616.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" ""
+			(at 142.24 716.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 142.24 816.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Arrow Part Number" "RJHSE538B"
+			(at 142.24 916.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Arrow Price/Stock" "https://www.arrow.com/en/products/rjhse538b/amphenol-fci?utm_currency=USD&region=nac"
+			(at 142.24 1016.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "13"
+			(uuid "b563445e-2708-461d-9af9-798355866b29")
+		)
+		(pin "7"
+			(uuid "8e3ae08b-4d29-432e-8d32-423799ae51c1")
+		)
+		(pin "2"
+			(uuid "75edc1b8-799f-4431-9e41-e6feca43f3c9")
+		)
+		(pin "8"
+			(uuid "ccb5756b-51f2-45dc-965d-34afedd60907")
+		)
+		(pin "4"
+			(uuid "61b60bc0-bfe0-466b-b581-3b3592f2dcab")
+		)
+		(pin "12"
+			(uuid "f9b8035e-0a90-47b1-bc91-b571240f4114")
+		)
+		(pin "11"
+			(uuid "997b2163-cdcd-4ab2-bf25-47d5fa842f76")
+		)
+		(pin "3"
+			(uuid "af98b2c0-f51a-4608-a8a3-3e21d0aeec2c")
+		)
+		(pin "14"
+			(uuid "8322ca5a-a6b5-44c0-bfe7-7c047a999429")
+		)
+		(pin "6"
+			(uuid "4013cb80-d44f-448f-88d8-7f58fd154f52")
+		)
+		(pin "9"
+			(uuid "8dfd7e28-5713-48ab-b145-2025e1382c00")
+		)
+		(pin "10"
+			(uuid "106b3b2e-849e-4595-a505-05f90d1f782a")
+		)
+		(pin "1"
+			(uuid "611e372d-feb4-4c16-8e1f-ce462a06a2df")
+		)
+		(pin "5"
+			(uuid "05882e15-2b55-4906-bccd-960864e8cc83")
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a/6274cc86-1189-42f3-93da-42bd8549c152"
+					(reference "J4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RJHSE538B:RJHSE538B")
+		(at 102.87 142.24 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3b576a61-074b-47f5-b199-72e5530b72f5")
+		(property "Reference" "J9"
+			(at 124.46 154.432 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "RJHSE538B"
+			(at 124.46 156.972 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "ControlleurCNC:RJHSE538B"
+			(at 142.24 237.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/rjhsex38x.pdf"
+			(at 142.24 337.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Modular Jack - Right Angle, Input Output Connectors  8P8C, RA, Shield, With LEDs, 50.0in (1.27m), -55C ~ 85C"
+			(at 102.87 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "13.843"
+			(at 142.24 537.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Amphenol Communications Solutions"
+			(at 142.24 637.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RJHSE538B"
+			(at 142.24 737.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" ""
+			(at 142.24 837.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 142.24 937.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Arrow Part Number" "RJHSE538B"
+			(at 142.24 1037.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Arrow Price/Stock" "https://www.arrow.com/en/products/rjhse538b/amphenol-fci?utm_currency=USD&region=nac"
+			(at 142.24 1137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "13"
+			(uuid "9e849adb-3ea2-441d-a182-8062defe85d4")
+		)
+		(pin "7"
+			(uuid "4d0a94f9-41db-457c-bf99-454dff64386e")
+		)
+		(pin "2"
+			(uuid "f921596e-7a2e-4483-965e-39a4abaea784")
+		)
+		(pin "8"
+			(uuid "7356a7f8-5bd4-4c1f-84d8-87f21877349e")
+		)
+		(pin "4"
+			(uuid "fa017ce7-9669-4109-994c-136f41a76ea1")
+		)
+		(pin "12"
+			(uuid "d68c124c-8115-472e-b946-af0e16fd9662")
+		)
+		(pin "11"
+			(uuid "45a7c5f4-ed7a-4ef8-b2a3-1586ac3151be")
+		)
+		(pin "3"
+			(uuid "6b2e6776-5e91-4928-b85d-34f0e0730523")
+		)
+		(pin "14"
+			(uuid "03e15ace-bee6-4eb9-a063-94c6f9930026")
+		)
+		(pin "6"
+			(uuid "f2762fe8-a1d7-47f7-b27f-4304cbb5dbae")
+		)
+		(pin "9"
+			(uuid "1c4c2710-4a32-40e9-a09a-d4a73b82fcd6")
+		)
+		(pin "10"
+			(uuid "24de6bc1-95f8-4b6f-aa17-e5def16f4139")
+		)
+		(pin "1"
+			(uuid "248eafd1-9350-465e-9906-5ee5b52de7a5")
+		)
+		(pin "5"
+			(uuid "e4c9a4db-c531-4296-8a70-1a1b5bcd0e93")
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a/6274cc86-1189-42f3-93da-42bd8549c152"
+					(reference "J9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "AM26C31QDR:AM26C31QDR")
+		(at 43.18 93.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4b581181-4100-4eaa-81f6-96e972e4bfca")
+		(property "Reference" "IC4"
+			(at 54.864 102.108 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "AM26C31QDR"
+			(at 57.15 102.616 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SOIC127P600X175-16N"
+			(at 64.77 188.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.77 288.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Quadruple differential line driver"
+			(at 43.18 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "1.75"
+			(at 64.77 488.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" "595-AM26C31QDR"
+			(at 64.77 588.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Texas-Instruments/AM26C31QDR?qs=LgZHeZZt5MWWpyu961WurA%3D%3D"
+			(at 64.77 688.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Texas Instruments"
+			(at 64.77 788.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "AM26C31QDR"
+			(at 64.77 888.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "2"
+			(uuid "13e483e1-8b4c-4eb1-8569-7dd6c2c7b335")
+		)
+		(pin "1"
+			(uuid "5b562965-378f-4235-8c9a-e9f2a25accdc")
+		)
+		(pin "10"
+			(uuid "ef1a553b-c1d2-4180-9c35-20fcc9256b76")
+		)
+		(pin "13"
+			(uuid "a3ee1806-d2eb-4ff9-8f85-bcbadabaa460")
+		)
+		(pin "14"
+			(uuid "026ef868-900f-48cd-8052-3a752c27824a")
+		)
+		(pin "5"
+			(uuid "15facbb8-691c-4801-9d9a-631439eacbb0")
+		)
+		(pin "12"
+			(uuid "71bef74f-5566-4906-b3e5-4dee92b1a6bd")
+		)
+		(pin "11"
+			(uuid "29d826d7-d687-40c5-9474-60e02cb482f8")
+		)
+		(pin "7"
+			(uuid "e51e4043-ce0e-4cb7-822b-ad5d2f14d28f")
+		)
+		(pin "6"
+			(uuid "cecfec70-374f-4bca-82cb-70d8ae327a70")
+		)
+		(pin "3"
+			(uuid "f9a4f42f-04da-40c7-985e-3622f235e59a")
+		)
+		(pin "8"
+			(uuid "210a54fc-b78a-4a09-a2e3-01673d163b46")
+		)
+		(pin "9"
+			(uuid "8b11cbff-aa95-4c37-853d-d5a85447cc65")
+		)
+		(pin "15"
+			(uuid "e2970c74-ff8d-48a1-be25-9df00e1d53fa")
+		)
+		(pin "16"
+			(uuid "2ac2a57e-83e8-462a-abc2-427ab0eaeb7e")
+		)
+		(pin "4"
+			(uuid "22b59b53-4228-45d2-8738-bee319283b18")
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a/6274cc86-1189-42f3-93da-42bd8549c152"
+					(reference "IC4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:Earth")
+		(at 146.05 111.76 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "59b9dd05-ac7b-4c37-aa89-5beea1df2402")
+		(property "Reference" "#PWR052"
+			(at 146.05 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Earth"
+			(at 150.622 113.284 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 146.05 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 146.05 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 146.05 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8e096206-2e11-4c0a-b440-2c0e7d4f0934")
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a/6274cc86-1189-42f3-93da-42bd8549c152"
+					(reference "#PWR052")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:Earth")
+		(at 146.05 135.89 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5afeef21-8fc2-4915-9a36-94ad0f82abca")
+		(property "Reference" "#PWR053"
+			(at 146.05 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Earth"
+			(at 150.876 137.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 146.05 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 146.05 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 146.05 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8754762e-8172-4a33-a28e-448368a60384")
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a/6274cc86-1189-42f3-93da-42bd8549c152"
+					(reference "#PWR053")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RJHSE538B:RJHSE538B")
+		(at 102.87 69.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "616a7efd-d4a7-4892-b695-512f31405210")
+		(property "Reference" "J6"
+			(at 124.46 82.042 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "RJHSE538B"
+			(at 124.46 84.582 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "ControlleurCNC:RJHSE538B"
+			(at 142.24 164.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/rjhsex38x.pdf"
+			(at 142.24 264.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Modular Jack - Right Angle, Input Output Connectors  8P8C, RA, Shield, With LEDs, 50.0in (1.27m), -55C ~ 85C"
+			(at 102.87 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "13.843"
+			(at 142.24 464.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Amphenol Communications Solutions"
+			(at 142.24 564.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RJHSE538B"
+			(at 142.24 664.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" ""
+			(at 142.24 764.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 142.24 864.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Arrow Part Number" "RJHSE538B"
+			(at 142.24 964.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Arrow Price/Stock" "https://www.arrow.com/en/products/rjhse538b/amphenol-fci?utm_currency=USD&region=nac"
+			(at 142.24 1064.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "13"
+			(uuid "735cc6ee-549c-4188-b960-6a36993f93eb")
+		)
+		(pin "7"
+			(uuid "40cc1cc4-c5cd-40f6-81b0-f27ae5301884")
+		)
+		(pin "2"
+			(uuid "6b0aad95-88be-4545-a94c-f1f154976cd3")
+		)
+		(pin "8"
+			(uuid "32836d81-4eb7-4d53-8fb6-48eea130282f")
+		)
+		(pin "4"
+			(uuid "ed89919a-4ffb-4ed7-8922-196d6373199f")
+		)
+		(pin "12"
+			(uuid "c090b0b6-3808-4f88-8cb0-815650fc139d")
+		)
+		(pin "11"
+			(uuid "a63f2a7a-4fa0-40dd-906a-e3e78392859a")
+		)
+		(pin "3"
+			(uuid "47756cde-fb0f-40e1-85b4-37ee396005c6")
+		)
+		(pin "14"
+			(uuid "7a6f4441-ab88-4c1a-8d90-315d37a71f1d")
+		)
+		(pin "6"
+			(uuid "21c30dc0-5dc5-4d8f-8086-ee33f439a29d")
+		)
+		(pin "9"
+			(uuid "cc0d5a2b-fa63-4741-81be-eacce9c5438b")
+		)
+		(pin "10"
+			(uuid "9a7caef1-84b1-4aef-a3f2-06140f49ddb3")
+		)
+		(pin "1"
+			(uuid "5bbffa10-4508-41cc-a08f-c3ce2b3a8374")
+		)
+		(pin "5"
+			(uuid "476eeb15-b072-40ee-a050-5dad3215321b")
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a/6274cc86-1189-42f3-93da-42bd8549c152"
+					(reference "J6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:Earth")
+		(at 146.05 87.63 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "629d1178-3657-4172-8a3d-d76331b5b88b")
+		(property "Reference" "#PWR051"
+			(at 146.05 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Earth"
+			(at 151.13 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 146.05 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 146.05 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 146.05 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b673bacc-56d2-4f21-a642-6e1caae5c58b")
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a/6274cc86-1189-42f3-93da-42bd8549c152"
+					(reference "#PWR051")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:Earth")
+		(at 146.05 39.37 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "69b0f711-9f31-426d-802f-fc5fde395a28")
+		(property "Reference" "#PWR046"
+			(at 146.05 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Earth"
+			(at 150.876 40.894 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 146.05 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 146.05 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 146.05 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0e0ec4dd-ccd9-4b3d-9ad2-eb6d349c058e")
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a/6274cc86-1189-42f3-93da-42bd8549c152"
+					(reference "#PWR046")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RJHSE538B:RJHSE538B")
+		(at 102.87 45.72 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "75e07f7b-d327-418a-86f4-33a32af7a440")
+		(property "Reference" "J5"
+			(at 124.46 57.912 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "RJHSE538B"
+			(at 124.46 60.452 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "ControlleurCNC:RJHSE538B"
+			(at 142.24 140.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/rjhsex38x.pdf"
+			(at 142.24 240.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Modular Jack - Right Angle, Input Output Connectors  8P8C, RA, Shield, With LEDs, 50.0in (1.27m), -55C ~ 85C"
+			(at 102.87 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "13.843"
+			(at 142.24 440.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Amphenol Communications Solutions"
+			(at 142.24 540.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RJHSE538B"
+			(at 142.24 640.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" ""
+			(at 142.24 740.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 142.24 840.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Arrow Part Number" "RJHSE538B"
+			(at 142.24 940.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Arrow Price/Stock" "https://www.arrow.com/en/products/rjhse538b/amphenol-fci?utm_currency=USD&region=nac"
+			(at 142.24 1040.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "13"
+			(uuid "7ddae00d-41bc-457b-ba0a-01caa4bb72ee")
+		)
+		(pin "7"
+			(uuid "4941c193-80e2-4961-be77-70877ff72dcb")
+		)
+		(pin "2"
+			(uuid "81f25bdf-0d7e-4d51-8d12-9f0099f4bf92")
+		)
+		(pin "8"
+			(uuid "2eb257c0-f00b-4690-acee-54eb0502cf8c")
+		)
+		(pin "4"
+			(uuid "77162da6-2aca-45f0-8293-c2f592f6a7c2")
+		)
+		(pin "12"
+			(uuid "c22fd8f4-925f-478a-80f2-19c21464c510")
+		)
+		(pin "11"
+			(uuid "7c216940-144b-48c2-9e86-360168a677f7")
+		)
+		(pin "3"
+			(uuid "1366d715-1c32-473a-aded-8a127daa2c01")
+		)
+		(pin "14"
+			(uuid "9b2db03d-294f-4dc0-9804-8dafd8c545a2")
+		)
+		(pin "6"
+			(uuid "8833a761-4da7-4e44-9e1f-7618578a6ecb")
+		)
+		(pin "9"
+			(uuid "56358900-6634-426e-872c-a67d10100355")
+		)
+		(pin "10"
+			(uuid "058a758e-30f9-43b1-9e52-e0461124220a")
+		)
+		(pin "1"
+			(uuid "e43b8c56-41a4-41f5-9848-47c397d4c610")
+		)
+		(pin "5"
+			(uuid "794b3ac6-9527-4d83-bf64-d6b8471483b0")
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a/6274cc86-1189-42f3-93da-42bd8549c152"
+					(reference "J5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:Earth")
+		(at 146.05 160.02 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9a396e23-6445-4beb-a2ac-790b231fb8a3")
+		(property "Reference" "#PWR054"
+			(at 146.05 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Earth"
+			(at 150.876 161.544 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 146.05 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 146.05 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 146.05 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "60e2de04-11db-4991-9a49-a111e203cac4")
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a/6274cc86-1189-42f3-93da-42bd8549c152"
+					(reference "#PWR054")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "AM26C31QDR:AM26C31QDR")
+		(at 43.18 166.37 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9eda9869-f6f9-4c9f-9cae-624bc7a8aede")
+		(property "Reference" "IC7"
+			(at 54.864 174.498 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "AM26C31QDR"
+			(at 57.15 175.006 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SOIC127P600X175-16N"
+			(at 64.77 261.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.77 361.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Quadruple differential line driver"
+			(at 43.18 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "1.75"
+			(at 64.77 561.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" "595-AM26C31QDR"
+			(at 64.77 661.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Texas-Instruments/AM26C31QDR?qs=LgZHeZZt5MWWpyu961WurA%3D%3D"
+			(at 64.77 761.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Texas Instruments"
+			(at 64.77 861.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "AM26C31QDR"
+			(at 64.77 961.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "2"
+			(uuid "6b9eaa54-1c26-44fe-8541-2f7a15aa6690")
+		)
+		(pin "1"
+			(uuid "8379a3b4-dfb9-43c2-a3f8-b5b053fdf642")
+		)
+		(pin "10"
+			(uuid "09f49177-f447-4447-ac9c-38c7bd7e08e0")
+		)
+		(pin "13"
+			(uuid "042b085e-ac82-4b18-bf03-b5f0f48d43d4")
+		)
+		(pin "14"
+			(uuid "fd3e9fed-ee20-4320-b123-3d3e6602124c")
+		)
+		(pin "5"
+			(uuid "4b6e1210-954d-4ec3-93f8-b1a5d92fbf93")
+		)
+		(pin "12"
+			(uuid "bf64f076-8e75-41d3-ab15-e22fba466809")
+		)
+		(pin "11"
+			(uuid "4eacb93c-0a2f-46c6-98e0-6b1d14595233")
+		)
+		(pin "7"
+			(uuid "0ecdbb58-1b09-4b06-a751-78d19f02f54b")
+		)
+		(pin "6"
+			(uuid "bd414a47-cf57-4219-91e5-484930e9d0fa")
+		)
+		(pin "3"
+			(uuid "7883b416-c39f-45b1-baa6-655da901d1c9")
+		)
+		(pin "8"
+			(uuid "268cda23-1103-4c5c-b9b2-924e9dd2f946")
+		)
+		(pin "9"
+			(uuid "d63db3df-f168-4652-92a6-9bc30f2db8d7")
+		)
+		(pin "15"
+			(uuid "148dd05d-0d55-4e2a-8363-837f6bd7210e")
+		)
+		(pin "16"
+			(uuid "6f4ce090-a985-4949-97b4-6f5ac4cbb0bd")
+		)
+		(pin "4"
+			(uuid "2b8da7e9-913a-41c4-80e9-4a9ed87d97b9")
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a/6274cc86-1189-42f3-93da-42bd8549c152"
+					(reference "IC7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "AM26C31QDR:AM26C31QDR")
+		(at 43.18 142.24 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b7444620-a563-46ac-9616-a6ba297efcde")
+		(property "Reference" "IC6"
+			(at 54.864 150.368 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "AM26C31QDR"
+			(at 57.15 150.876 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SOIC127P600X175-16N"
+			(at 64.77 237.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.77 337.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Quadruple differential line driver"
+			(at 43.18 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "1.75"
+			(at 64.77 537.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" "595-AM26C31QDR"
+			(at 64.77 637.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Texas-Instruments/AM26C31QDR?qs=LgZHeZZt5MWWpyu961WurA%3D%3D"
+			(at 64.77 737.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Texas Instruments"
+			(at 64.77 837.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "AM26C31QDR"
+			(at 64.77 937.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "2"
+			(uuid "aff37213-69d4-412f-9e83-ef2de35223fd")
+		)
+		(pin "1"
+			(uuid "f1d4bc3e-4cdd-4d06-ad7f-e2eb74e0f960")
+		)
+		(pin "10"
+			(uuid "00b1a647-71c9-4792-bcf4-114acd45c177")
+		)
+		(pin "13"
+			(uuid "7b988273-d75c-4f49-8505-f8441404beb2")
+		)
+		(pin "14"
+			(uuid "62a516d8-7880-49bf-af1c-93ac99b180c5")
+		)
+		(pin "5"
+			(uuid "fdfb4ea2-3819-4ef9-8472-734cb6c07549")
+		)
+		(pin "12"
+			(uuid "6338f24b-0373-41a9-aab9-5b87065afb48")
+		)
+		(pin "11"
+			(uuid "eafaa0f4-ad39-45a0-9e53-69085ccfe4b5")
+		)
+		(pin "7"
+			(uuid "bff8f8ff-fb71-4c3d-bac1-c581ae037a5c")
+		)
+		(pin "6"
+			(uuid "4c927c53-aaef-4ec6-8ece-1facf60a0784")
+		)
+		(pin "3"
+			(uuid "ebc89720-8908-4f8d-84f1-997e07f0f8b8")
+		)
+		(pin "8"
+			(uuid "d21447a8-fe2a-4eb9-8464-bb02242bf6c4")
+		)
+		(pin "9"
+			(uuid "c079a637-430d-4827-9eaf-cdb40bc2ff63")
+		)
+		(pin "15"
+			(uuid "863338eb-96a5-4d28-a879-974468d0cbf0")
+		)
+		(pin "16"
+			(uuid "99e2c8de-b955-4f9b-937d-66832ee033ef")
+		)
+		(pin "4"
+			(uuid "c068e290-d092-4de7-a89b-f6b5d84dac42")
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a/6274cc86-1189-42f3-93da-42bd8549c152"
+					(reference "IC6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "AM26C31QDR:AM26C31QDR")
+		(at 43.18 118.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "beb80858-cda2-43d9-b5fb-01a785180ec5")
+		(property "Reference" "IC5"
+			(at 54.864 126.238 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "AM26C31QDR"
+			(at 57.15 126.746 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SOIC127P600X175-16N"
+			(at 64.77 213.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.77 313.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Quadruple differential line driver"
+			(at 43.18 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "1.75"
+			(at 64.77 513.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" "595-AM26C31QDR"
+			(at 64.77 613.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Texas-Instruments/AM26C31QDR?qs=LgZHeZZt5MWWpyu961WurA%3D%3D"
+			(at 64.77 713.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Texas Instruments"
+			(at 64.77 813.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "AM26C31QDR"
+			(at 64.77 913.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "2"
+			(uuid "856b236a-ae01-48e3-b1a0-99550e808158")
+		)
+		(pin "1"
+			(uuid "36f8f77e-914a-478e-be97-d7e26bd08828")
+		)
+		(pin "10"
+			(uuid "9022bbf1-0b76-4aa8-8c30-baf0b0d2338c")
+		)
+		(pin "13"
+			(uuid "b538ccdc-5b33-4a70-bb0e-d6a782a49be4")
+		)
+		(pin "14"
+			(uuid "f16462b2-8759-4b9b-a58c-cbc5f223908f")
+		)
+		(pin "5"
+			(uuid "1e3be682-6139-4750-be79-9f64c39c7631")
+		)
+		(pin "12"
+			(uuid "5960f928-a28a-4958-9ce7-44314aac6fb7")
+		)
+		(pin "11"
+			(uuid "99053d50-bf3e-483f-9481-6f0cdcc04520")
+		)
+		(pin "7"
+			(uuid "9c717991-fe82-4268-a88f-a2fcfa07dbb2")
+		)
+		(pin "6"
+			(uuid "dc4ead5a-7936-4639-a497-731f86087176")
+		)
+		(pin "3"
+			(uuid "1568bbb1-471b-46a5-a3db-483c6843c861")
+		)
+		(pin "8"
+			(uuid "e331ad77-03c6-4464-a274-303d0ae11960")
+		)
+		(pin "9"
+			(uuid "83201511-c9d7-46b7-b27a-29e842c07b07")
+		)
+		(pin "15"
+			(uuid "eda0c3ba-5a39-488e-b285-f53384e09794")
+		)
+		(pin "16"
+			(uuid "2fd37c97-b792-4922-9805-2b3e8b929cd0")
+		)
+		(pin "4"
+			(uuid "cfcc0af9-762d-4dec-bc47-c1acb0a37794")
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a/6274cc86-1189-42f3-93da-42bd8549c152"
+					(reference "IC5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "AM26C31QDR:AM26C31QDR")
+		(at 43.18 21.59 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c02eb238-d7e0-4bd1-b78d-e395ad9df6a4")
+		(property "Reference" "IC1"
+			(at 54.864 29.718 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "AM26C31QDR"
+			(at 57.15 30.226 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SOIC127P600X175-16N"
+			(at 64.77 116.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.77 216.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Quadruple differential line driver"
+			(at 43.18 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "1.75"
+			(at 64.77 416.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" "595-AM26C31QDR"
+			(at 64.77 516.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Texas-Instruments/AM26C31QDR?qs=LgZHeZZt5MWWpyu961WurA%3D%3D"
+			(at 64.77 616.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Texas Instruments"
+			(at 64.77 716.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "AM26C31QDR"
+			(at 64.77 816.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "2"
+			(uuid "fa9c7ac5-5a49-4ec2-8ae2-80a1ea6060a6")
+		)
+		(pin "1"
+			(uuid "af6ec64b-1ac1-4b22-9c7b-41d8312258bc")
+		)
+		(pin "10"
+			(uuid "b41d8053-b0e6-4ab4-9f5c-96f35e7d3663")
+		)
+		(pin "13"
+			(uuid "f0178e2f-ca34-4711-95ff-99e8d5d0c0c3")
+		)
+		(pin "14"
+			(uuid "977a2014-84e4-44a3-b4c5-335f9ad9387e")
+		)
+		(pin "5"
+			(uuid "973e712d-00f9-44af-b185-662bf118d14b")
+		)
+		(pin "12"
+			(uuid "6bdcf9d7-b159-4e1f-8253-d4b5d1fbeeef")
+		)
+		(pin "11"
+			(uuid "3ea55cce-7c9e-4db9-b3b9-fa7068c08653")
+		)
+		(pin "7"
+			(uuid "2debc2e0-200c-4894-b1b3-3aefb7d74b12")
+		)
+		(pin "6"
+			(uuid "ab4ccc98-82c1-4819-9c4e-571dec647310")
+		)
+		(pin "3"
+			(uuid "39c24a52-3252-4a8d-916b-f6035682132c")
+		)
+		(pin "8"
+			(uuid "534fc051-594b-4eb6-87bf-5f1a17fe5745")
+		)
+		(pin "9"
+			(uuid "acb0f8b9-d902-43ee-9be5-fe5bf9f5f427")
+		)
+		(pin "15"
+			(uuid "b9b010db-8c0b-455b-99c6-bdfbd1c96e67")
+		)
+		(pin "16"
+			(uuid "2ffc4bb0-8510-401a-a32b-a7f35727c060")
+		)
+		(pin "4"
+			(uuid "4e27c58e-aa40-4e3f-bb70-651747b1f0f7")
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a/6274cc86-1189-42f3-93da-42bd8549c152"
+					(reference "IC1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RJHSE538B:RJHSE538B")
+		(at 102.87 93.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cccb7682-2e1f-4ced-8353-b1e7a2b731ed")
+		(property "Reference" "J7"
+			(at 124.46 106.172 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "RJHSE538B"
+			(at 124.46 108.712 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "ControlleurCNC:RJHSE538B"
+			(at 142.24 188.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/rjhsex38x.pdf"
+			(at 142.24 288.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Modular Jack - Right Angle, Input Output Connectors  8P8C, RA, Shield, With LEDs, 50.0in (1.27m), -55C ~ 85C"
+			(at 102.87 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "13.843"
+			(at 142.24 488.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Amphenol Communications Solutions"
+			(at 142.24 588.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RJHSE538B"
+			(at 142.24 688.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" ""
+			(at 142.24 788.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" ""
+			(at 142.24 888.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Arrow Part Number" "RJHSE538B"
+			(at 142.24 988.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Arrow Price/Stock" "https://www.arrow.com/en/products/rjhse538b/amphenol-fci?utm_currency=USD&region=nac"
+			(at 142.24 1088.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "13"
+			(uuid "f87bcc20-a964-4f6b-8652-ce967af7c158")
+		)
+		(pin "7"
+			(uuid "14118fe0-96f6-4836-9a0c-d70407d8e795")
+		)
+		(pin "2"
+			(uuid "4badd9cc-f139-4d9a-8d17-289dce215df0")
+		)
+		(pin "8"
+			(uuid "a245eb10-483b-46e2-82f1-579218067934")
+		)
+		(pin "4"
+			(uuid "13a0a129-a13e-4b2d-b773-d35d1013a328")
+		)
+		(pin "12"
+			(uuid "2803a101-fe13-4ccf-a44a-7de293e930a2")
+		)
+		(pin "11"
+			(uuid "ba69db3c-2803-4e0c-9240-3be09a6743c6")
+		)
+		(pin "3"
+			(uuid "0da42580-71d7-4afb-a37d-d256ff2cfbbf")
+		)
+		(pin "14"
+			(uuid "b6464869-0ae1-4f1b-9b13-a52e25a3e231")
+		)
+		(pin "6"
+			(uuid "b341f63c-f78d-45c1-8b40-9b0ee10ce6db")
+		)
+		(pin "9"
+			(uuid "34f15a97-bf93-442d-bc1f-deec4315a930")
+		)
+		(pin "10"
+			(uuid "9933d09c-6dfb-4e13-900c-8d65a63e1bb1")
+		)
+		(pin "1"
+			(uuid "daa9fe1f-03aa-4ec9-88bd-d640f4e64943")
+		)
+		(pin "5"
+			(uuid "ad64ef49-6e8b-48dc-9827-b91f5ba475b6")
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a/6274cc86-1189-42f3-93da-42bd8549c152"
+					(reference "J7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "AM26C31QDR:AM26C31QDR")
+		(at 43.18 69.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e192d492-9a94-4a20-8f1d-133555072879")
+		(property "Reference" "IC3"
+			(at 54.864 77.978 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "AM26C31QDR"
+			(at 57.15 78.486 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SOIC127P600X175-16N"
+			(at 64.77 164.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.77 264.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Quadruple differential line driver"
+			(at 43.18 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "1.75"
+			(at 64.77 464.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" "595-AM26C31QDR"
+			(at 64.77 564.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Texas-Instruments/AM26C31QDR?qs=LgZHeZZt5MWWpyu961WurA%3D%3D"
+			(at 64.77 664.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Texas Instruments"
+			(at 64.77 764.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "AM26C31QDR"
+			(at 64.77 864.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "2"
+			(uuid "61eb4c3f-90ff-4aa7-9ee1-7bf858483243")
+		)
+		(pin "1"
+			(uuid "27eb1138-b262-4b01-899b-79f7c2fc19b5")
+		)
+		(pin "10"
+			(uuid "18d63ebd-0b33-4adc-bb49-8431b77cd983")
+		)
+		(pin "13"
+			(uuid "4d96a473-f9c8-430d-acff-fe46df64ef6a")
+		)
+		(pin "14"
+			(uuid "28a2b67d-9ec3-45a7-b356-4c8cfea125a7")
+		)
+		(pin "5"
+			(uuid "e42dafa8-c344-40cb-8fc8-03e197a8d0b0")
+		)
+		(pin "12"
+			(uuid "91c294da-cbd9-4564-92d7-eb525c585434")
+		)
+		(pin "11"
+			(uuid "16dc2071-6c9e-483a-be36-457ebed823d4")
+		)
+		(pin "7"
+			(uuid "cc92e4a4-1751-447a-af89-aa1dd8c6b79b")
+		)
+		(pin "6"
+			(uuid "7278b30a-e57f-4d3d-992c-90b5982d474e")
+		)
+		(pin "3"
+			(uuid "ce6f30d1-c3ff-4a00-837e-0e71f19ffcd5")
+		)
+		(pin "8"
+			(uuid "c7b4b1ea-eefc-403a-a30c-44f6cc0298b5")
+		)
+		(pin "9"
+			(uuid "5e0dbc12-496a-4d7e-819d-3c280d9f07f1")
+		)
+		(pin "15"
+			(uuid "32d0ddbe-b1c1-4e26-86ae-93b03544ab37")
+		)
+		(pin "16"
+			(uuid "f55a4bda-0ab7-42b0-b269-4686d2906db4")
+		)
+		(pin "4"
+			(uuid "679acacd-3937-4e40-9058-cfc69badffc9")
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a/6274cc86-1189-42f3-93da-42bd8549c152"
+					(reference "IC3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "AM26C31QDR:AM26C31QDR")
+		(at 43.18 45.72 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "eae87539-8b6a-44af-b633-8ca003da24be")
+		(property "Reference" "IC2"
+			(at 54.864 53.848 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "AM26C31QDR"
+			(at 57.15 54.356 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SOIC127P600X175-16N"
+			(at 64.77 140.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.77 240.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Quadruple differential line driver"
+			(at 43.18 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "1.75"
+			(at 64.77 440.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Part Number" "595-AM26C31QDR"
+			(at 64.77 540.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Texas-Instruments/AM26C31QDR?qs=LgZHeZZt5MWWpyu961WurA%3D%3D"
+			(at 64.77 640.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Texas Instruments"
+			(at 64.77 740.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "AM26C31QDR"
+			(at 64.77 840.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "2"
+			(uuid "3d44fa88-1451-436f-8a6e-c6d781a2b04f")
+		)
+		(pin "1"
+			(uuid "0cd880fd-5a09-4af1-af95-1fa9a6f05121")
+		)
+		(pin "10"
+			(uuid "5ac3a727-63db-4e5d-828e-7c0e4e0f9dbf")
+		)
+		(pin "13"
+			(uuid "1e74f571-92fd-4d80-b773-740bebfacdaa")
+		)
+		(pin "14"
+			(uuid "9c86f749-e83f-4c2c-b620-845a5779d534")
+		)
+		(pin "5"
+			(uuid "5bdb8764-0523-42e2-ad38-92daf040d556")
+		)
+		(pin "12"
+			(uuid "833f2cc6-8587-4d2e-86ad-0f3eec43e1b1")
+		)
+		(pin "11"
+			(uuid "e5812dde-63ef-4506-b6b9-278ed524c35e")
+		)
+		(pin "7"
+			(uuid "aab74b68-ad0d-45a3-845a-b92a43da7eca")
+		)
+		(pin "6"
+			(uuid "bc554005-06eb-4867-a0ba-94dbcefec43f")
+		)
+		(pin "3"
+			(uuid "cbdf1255-e92c-4734-b7dc-016b77e0a823")
+		)
+		(pin "8"
+			(uuid "d617392d-bd44-44b3-88d7-974901e7fc23")
+		)
+		(pin "9"
+			(uuid "48d9a84c-2ada-4594-9ce1-b12419f72f76")
+		)
+		(pin "15"
+			(uuid "2d23e7d0-79c5-4f50-8e96-dc543cf28146")
+		)
+		(pin "16"
+			(uuid "4a42acfa-94f0-441c-a9c1-0e709b20d14d")
+		)
+		(pin "4"
+			(uuid "760a7c10-24b1-45da-bf62-9662db51c90f")
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a/6274cc86-1189-42f3-93da-42bd8549c152"
+					(reference "IC2")
+					(unit 1)
+				)
+			)
+		)
+	)
+)
