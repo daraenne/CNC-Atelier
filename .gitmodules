@@ -1,0 +1,3 @@
+[submodule "Software/firmware/RP2040"]
+	path = Software/firmware/RP2040
+	url = https://github.com/grblHAL/RP2040.git
