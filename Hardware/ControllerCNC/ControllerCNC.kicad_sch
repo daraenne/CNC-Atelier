@@ -6,7 +6,7 @@
 	(paper "A4")
 	(lib_symbols)
 	(sheet
-		(at 87.63 53.34)
+		(at 113.03 78.74)
 		(size 50.8 30.48)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -22,7 +22,7 @@
 		)
 		(uuid "31c00e19-125a-46a5-8278-302d1ff471db")
 		(property "Sheetname" "RP2350B"
-			(at 87.63 52.6284 0)
+			(at 113.03 78.0284 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -33,7 +33,7 @@
 			)
 		)
 		(property "Sheetfile" "RP2350B.kicad_sch"
-			(at 87.63 84.4046 0)
+			(at 113.03 109.8046 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -47,6 +47,98 @@
 			(project "ControllerCNC"
 				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a"
 					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 15.24 16.51)
+		(size 53.34 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "7213bb60-71b5-40f8-b2f1-5843eddfddb5")
+		(property "Sheetname" "Alimentations"
+			(at 15.24 15.7984 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Alimentations.kicad_sch"
+			(at 15.24 47.5746 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 124.46 16.51)
+		(size 50.8 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "b7acc1eb-8717-484e-859c-584173069bf1")
+		(property "Sheetname" "COM Externe iso"
+			(at 124.46 15.7984 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "COM Externe iso.kicad_sch"
+			(at 124.46 47.5746 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ControllerCNC"
+				(path "/c3d74688-cdc0-4c9e-b373-8f8e6498282a"
+					(page "4")
 				)
 			)
 		)

@@ -438,7 +438,7 @@
         "uuid": "c3d74688-cdc0-4c9e-b373-8f8e6498282a"
       }
     ],
-    "used_designators": "#PWR1-44,C1-22,J1-4,L1,MH1-4,P1,PCB1,R1-11,R13,SBREV1,SW1-2,TP1,U1-4,VARIANT1,X1",
+    "used_designators": "#PWR1-44,C1-22,J1-4,L1,MH1-4,P1,PCB1,R1-11,R13,SBREV1,SW1-2,TP1,U1-6,VARIANT1,X1",
     "variants": []
   },
   "sheets": [
@@ -449,6 +449,14 @@
     [
       "31c00e19-125a-46a5-8278-302d1ff471db",
       "RP2350B"
+    ],
+    [
+      "7213bb60-71b5-40f8-b2f1-5843eddfddb5",
+      "Alimentations"
+    ],
+    [
+      "b7acc1eb-8717-484e-859c-584173069bf1",
+      "COM Externe iso"
     ]
   ],
   "text_variables": {},
