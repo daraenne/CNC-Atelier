@@ -294,8 +294,8 @@
     "meta": {
       "version": 5
     },
-    "net_colors": {},
-    "netclass_assignments": {},
+    "net_colors": null,
+    "netclass_assignments": null,
     "netclass_patterns": []
   },
   "pcbnew": {
@@ -396,17 +396,17 @@
         "ENA",
         "EN_RS422"
       ],
-      "FDC": [
-        "FDCX",
-        "FDCY1",
-        "FDCY2",
-        "FDCZ",
-        "FDCA",
-        "FDCB"
-      ],
       "ISO_UART": [
         "RX_RP2350",
         "TX_RP2350"
+      ],
+      "LIM": [
+        "LIM_X",
+        "LIM_Y",
+        "LIM_Y2",
+        "LIM_Z",
+        "LIM_A",
+        "LIM_B"
       ],
       "SPI_ETHERNET": [
         "SPI_ETHERNET_SCS",
@@ -465,7 +465,7 @@
         "uuid": "c3d74688-cdc0-4c9e-b373-8f8e6498282a"
       }
     ],
-    "used_designators": "#PWR1-88,C1-46,D1-12,FB1,IC1-7,J1-16,JP1-7,L1,MH1-4,P1,PCB1,R1-103,SBREV1,SW1-2,TP1-3,U1-10,VARIANT1,X1,Y1",
+    "used_designators": "#PWR1-95,#PWR112,#PWR114,#PWR130-132,D1-20,L1,PCB1,C1-54,FB1,IC1-7,J1-23,JP1-7,MH1-4,U1-11,P1,R1-115,R121,R124,R127,R130-145,SBREV1,SW1-2,TP1-3,VARIANT1,X1,Y1",
     "variants": []
   },
   "sheets": [
@@ -483,7 +483,7 @@
     ],
     [
       "b7acc1eb-8717-484e-859c-584173069bf1",
-      "COM Externe iso"
+      "COM Externe ISO"
     ],
     [
       "6274cc86-1189-42f3-93da-42bd8549c152",
