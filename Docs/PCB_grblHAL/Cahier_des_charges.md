@@ -112,7 +112,7 @@ Suivre **à la lettre** le document de Raspberry Pi « Hardware design with RP23
   2. le commutateur relie la sortie soit au +10 V, soit au GND du variateur (**push-pull** : charge et décharge symétriques) ;
   3. **filtre RC à 2 étages** → AVI.
   La tension est alors **proportionnelle au rapport cyclique**, et seul le gain reste à caler par F6.01, à cause de la charge de 27 kΩ de l'AVI. PWM vers 1 kHz, que l'optocoupleur suit sans peine.
-  **À simuler avec ngspice** (installé sur le PC) avant de router : ondulation et temps de réponse.
+  **À simuler avec ngspice** (installé sur le PC) avant de router : ondulation et temps de réponse. **Fait le 2026-12-20** : [`Simulation_0-10V_push-pull.ipynb`](../VFD%20et%20Broche%201.5kW/Simulation_0-10V_push-pull.ipynb). Résultat : linéaire, filtre 2 × (2,2 kΩ + 4,7 µF) à 1 kHz (ondulation d'environ 8 tr/min, réponse en 0,1 s), mais il faut un **optocoupleur à sortie logique** (famille H11L1) : avec un optocoupleur à transistor, l'écart entre ses retards de montée et de descente donne +6 % d'erreur à 6 000 tr/min.
 - Optionnel : lecture de **AO1** (image de la vitesse, 0-10 V) sur une entrée analogique isolée. Ça permettrait une vérification « broche à vitesse », mais c'est complexe : à garder pour une V2.
 - Bornier côté variateur : X1, X2, GND, +10V, AVI, TA, TC. **Masse du variateur isolée** de la carte : au moins 3 mm de distance, pas de plan dessous.
 
