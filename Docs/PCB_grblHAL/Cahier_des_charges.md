@@ -9,12 +9,12 @@ Rédigé le 2026-12-15, avant le début du schéma (week-end du 19-20 décembre)
 | Microcontrôleur | Puce soudée sur la carte, sans module (voir §2 : RP2350B plutôt que RP2040) |
 | Firmware | grblHAL (protocole Grbl : CNCjs, G-code et post-processeur inchangés) |
 | Liaison avec la Pi 4 | **UART isolée** (isolateur numérique, nappe courte vers le GPIO de la Pi), plus un **USB-C de service** pour flasher et dépanner |
-| Moteurs | X, Y, Y2 (portique), Z, plus **A et B en réserve** ; DM556 en **différentiel** |
+| Moteurs | **5 axes logiques, 6 moteurs** : X, Y, Y2 (portique), Z, A, B ; DM556T en **différentiel**, un AM26C31 par driver, moteurs actifs au repos (décision du 2026-12-20) |
 | Fins de course | **Capteurs inductifs NPN 12-24 V**, une entrée par moteur (mise à l'équerre de Y) |
 | Autres entrées | Sonde, arrêt d'urgence, pause, reprise, reset, défaut variateur, débit d'eau |
 | Sorties | Commande du variateur intégrée (marche + 0-10 V isolé), relais auxiliaires |
 | Extras | Manivelle (MPG), FRAM I2C + connecteur I2C, LEDs d'état, sonde de température + ventilateur |
-| Alimentation | **Alimentation 24 V dédiée** sur rail DIN, régulée sur la carte |
+| Alimentation | **36 V** (LM600-12B36, aussi celle des DM556T) ; sur la carte, convertisseurs isolés 36 → 24 V « terrain » et 36 → 5 V logique, puis LDO 3,3 V (décision du 2026-12-20, remplace l'entrée 24 V) |
 | Montage | Tour PC en tôle, câblage interne sur **rail DIN** (pas encore figé) |
 | Fabrication | **Tout soudé à la main** |
 | Logiciel | KiCad 10 |
@@ -34,36 +34,57 @@ Rédigé le 2026-12-15, avant le début du schéma (week-end du 19-20 décembre)
 
 **Décision du 2026-12-15 : puce RP2350B soudée directement dès la V1** (soudure du QFN à la main déjà pratiquée : air chaud pour le plot central seulement, puis les broches au fer). Référence d'achat : **SC1510** = RP2350B (QFN-80 10 × 10 mm) ; suffixe `-A4` = bobine 7" de 500, `-13` = bobine 13" de 2500 : même puce, seul le conditionnement change (Mouser, DigiKey et LCSC `C42415655` la vendent à l'unité, coupée de la bobine). En prendre 3 ou 4 pour les ratés. Prévoir sur le PCB des **vias sous le plot central** (masse, dissipation) et un plot central un peu réduit dans l'empreinte, pour limiter les ponts.
 
-## 3. Budget de broches (à remplir dans KiCad)
+## 3. Budget de broches (mis à jour le 2026-12-20)
 
-| Fonction | Signaux | GPIO |
-|---|---|---|
-| Pas (PIO) | STEP X, Y, Z, M3 (Y2), M4 (A), M5 (B) | 6 |
-| Sens | DIR × 6 | 6 |
-| Activation moteurs | ENA commun, ou un par moteur pour couper un axe | 1 à 6 |
-| Fins de course | X, Y, Y2, Z, A, B | 6 |
-| Sonde, arrêt d'urgence, pause, reprise | | 4 |
-| Défaut variateur, débit d'eau, porte (réserve) | | 3 |
-| Broche : marche, sens, PWM | | 3 |
-| Relais auxiliaires / arrosage (M7, M8, aux) | | 4 |
-| Ventilateur PWM | | 1 |
-| UART Pi (TX, RX) | | 2 |
-| I2C (FRAM, température, connecteur) | | 2 |
-| Manivelle : A, B, (mode) | | 2-3 |
-| LEDs d'état pilotées (alarme, activité) | | 2 |
-| **Total** | | **≈ 42-48** |
+Répartition décidée le week-end du 19-20 décembre (détail ligne par ligne : onglet GPIO de `Carte CNC RP2350B – Mouser et GPIO.xlsx`). Noms de nets fonctionnels (`STEP_X`, `DIR_Y2`, `LIM_Y`, `ESTOP`, `ENA_1`…), sans étiquette `GPIOn`.
 
-C'est juste, même avec 48 GPIO. Économies possibles : un **ENA commun** à tous les drivers, les **LEDs des entrées** câblées directement sur l'optocoupleur (aucune broche), et les sorties lentes (relais, LEDs) sur un **extenseur I2C** (`GPIO_IOEXPAND` existe dans `driver.h` **[à vérifier : quels circuits sont pris en charge]**). À garder sur des GPIO directs : les pas, les sens, les fins de course, la sonde, l'arrêt d'urgence et le PWM de la broche.
+| Fonction | Signaux | GPIO directs | PCA9555 |
+|---|---|---|---|
+| Pas (PIO) | STEP X, Y, Y2, Z, A, B | 6 | |
+| Sens | DIR × 6 | 6 | |
+| Fins de course | X, Y, Y2, Z, A, B | 6 | |
+| Commandes | Sonde, arrêt d'urgence, pause, reprise, reset | 5 | |
+| Broche | Marche, PWM (0-10 V) | 2 | |
+| Ventilateur | PWM | 1 | |
+| UART Pi | TX, RX | 2 | |
+| I2C | SDA, SCL, INT du PCA9555 | 3 | |
+| Manivelle | A, B | 2 | |
+| Ethernet W5500 (plus tard) | MISO, MOSI, SCK, CS, INT, RST | 6 | |
+| Activation des drivers | 3 ENA de groupe (1 à 2 drivers chacun) | | 3 **[à vérifier]** |
+| Sorties | Sens broche, arrosage M8, brouillard M7, aspiration, réserve | | 5 |
+| LEDs | Alarme, activité | | 2 |
+| Entrées lentes | Défaut variateur, débit d'eau, ALM des drivers (en série), porte | | 4 |
+| Manivelle | Sélecteurs d'axe et de pas | | 2 |
+| **Total** | | **39 sur 48 (9 libres)** | **16 sur 16** |
+
+**Ce que dit `boards/RP2350B_5X_map.h` (sous-module `Software/firmware/RP2040`, lu le 2026-12-20) :**
+
+- `#error` si `N_ABC_MOTORS > 2` : cette carte s'arrête à **5 moteurs** (X, Y, Z, M3, M4). Il faut donc un **fichier de brochage maison** pour 6 moteurs (Y2 en tandem, plus A et B). Le pilote prévoit en principe jusqu'à M7 **[à vérifier]**.
+- Pas : PIO, `STEP_PINS_BASE 17`, avec une broche **consécutive** par moteur (GPIO 17 à 21 pour 5 moteurs). Un 6e pas tomberait sur le GPIO 22, qui sert à `X_ENABLE` dans cette carte.
+- Sens : GPIO 12 à 16, en mode `GPIO_SHIFT12`, donc consécutifs eux aussi. Un 6e sens tomberait sur le GPIO 17, premier pas. Il faut décaler l'un des deux blocs dans la carte maison.
+- Autres broches de la carte :
+  - activations par moteur : 22 à 26 ;
+  - fins de course X 6, Y 5, Z 4, M3 3, M4 2 ;
+  - sonde 7, porte ou défaut moteur 8, reprise 9, pause 10, reset ou arrêt d'urgence 11 ;
+  - broche : marche 33, sens 34, PWM 35 ;
+  - arrosage 39 et brouillard 40 ;
+  - I2C1 : SDA 30, SCL 31, strobe 32 ;
+  - UART1 : RX 27, TX 38 ;
+  - SPI1 : SCK 46, MOSI 43, MISO 44, CS 41, IRQ 42.
+- `USB_SERIAL_CDC` vaut 1 par défaut : le flux principal passe par l'USB. Le passage sur l'UART reste **[à vérifier]**, dans le cœur de grblHAL (les sous-modules du sous-module, dont `grbl`, ne sont pas initialisés dans le dépôt).
+- **Extenseur d'E/S :** le pilote ne gère qu'**un seul circuit, le PCA9654E**, en sorties seulement (`sr16_out.c`, `PCA9654E_ENABLE` dans `my_machine.h`). Les activations, la broche et l'arrosage peuvent y être mis (`EXPANDER_PORT` dans `driver.c`). **Le PCA9555 n'est pas pris en charge** : ni ses sorties, ni ses entrées. Il faudra du code (un greffon). Conséquence pratique : avec 9 GPIO libres, les **3 ENA passent dès maintenant en direct** (il reste 6 GPIO libres). Si possible, le sens de la broche, l'arrosage et le brouillard y passent aussi, car ce sont des fonctions du cœur de grblHAL (il resterait 3 GPIO libres). Le PCA9555 ne garde alors que ce qui peut attendre un greffon : LEDs, aspiration, réserve, entrées lentes et sélecteurs de la manivelle.
 
 ## 4. Blocs du schéma et points de conception
 
-### 4.1 Alimentation
+### 4.1 Alimentation (révisée le 2026-12-20)
 
-- Entrée 24 V sur bornier : **fusible** (réarmable ou en verre de 2 A), **protection contre l'inversion** (MOSFET P ou diode Schottky) et **diode TVS** (SMBJ28A).
-- **24 V → 5 V** par un module TRACO **TSR 1-2450** (entrée 4,75-36 V, 1 A, SIP-3 ; le TPS54331, limité à 28 V, était trop juste). Le 5 V alimente les AM26C31 et les optocoupleurs.
-- **5 V → 3,3 V** par un LDO de 500 mA (AP2112K, AMS1117) pour le RP2350B, la flash et l'I2C.
-- **24 V « terrain »** pour les capteurs et les relais : il sort de la carte par un fusible ou une PTC séparée, pour qu'un court-circuit sur un câble de capteur ne coupe pas la logique.
+- Entrée **36 V** de la LM600-12B36 (réglée vers 36 V, pas au-delà de 36-38 V) sur une embase à 3 points (+36 V, 0 V, PE). Les DM556T sont alimentés directement par l'alimentation, avec des câbles à eux : la carte ne prend le 36 V que pour ses convertisseurs.
+- Protection de l'entrée : **fusible CMS temporisé de 2 A, noté 60 V ou plus**, **Schottky ≥ 100 V / 5 A** contre l'inversion, **TVS SMBJ43A** (écrête sous les 75 V des convertisseurs), électrolytique de 63 V.
+- **36 → 24 V « terrain »** (capteurs, relais, ventilateur) et **36 → 5 V logique** (AM26C31, optocoupleurs côté logique) par deux **DC/DC isolés à entrée 18-75 V**. Propositions : MEAN WELL SKM30W8-24 et SPBW06G-05 (voir `BOM_Mouser.md`). La TVS SMBJ28A ne sert plus que sur le 24 V terrain.
+- **5 V → 3,3 V** par l'AP2112K. Le NCP1117 du schéma (3,3 V tiré de VBUS) n'a pas de OU avec le 3,3 V de la carte. Solution proposée : un OU par deux Schottky, en 5 V, à l'entrée de l'AP2112K (voir `BOM_Mouser.md`, §2). Flasher avec le 36 V coupé.
 - Le côté Pi de l'isolateur est alimenté par le **3,3 V de la Pi** (broche 1 du GPIO), pas par la carte.
+- **Les sorties 24 V et le ventilateur sont côté terrain (`GND_24V`)**, mais ils sont commandés depuis la logique (PCA9555, `FAN_PWM`). Il faut un optocoupleur par sortie pour traverser la barrière.
+- Retirés : TPS54331, TRACO TSR 1-2450, B540C, SMBJ28A en entrée, PTC 30 V sur le 36 V.
 
 ### 4.2 Cœur RP2350B (si puce soudée)
 
