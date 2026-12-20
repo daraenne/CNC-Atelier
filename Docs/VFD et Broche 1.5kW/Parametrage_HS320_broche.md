@@ -118,7 +118,7 @@ Mesures au multimètre (HO102S) sur AVI, variateur branché, broche débranchée
 | — | — | 7500 | 2,225 V | 7 574 (+0,99 %) |
 | 25 % | 2,173 V | 6000 | 1,785 V | 6 078 (+1,30 %) |
 
-Le maximum n'est que de 7,05 V : l'entrée AVI charge la 10 kΩ (environ 27 kΩ équivalents). D'où F6.01 = 70,5 %. Erreur après correction : ±1,3 % au pire (bas de plage), ±0,4 % au-dessus de 9 000 tr/min.
+Le maximum n'est que de 7,05 V : l'entrée AVI charge la 10 kΩ (environ 27 kΩ équivalents). D'où F6.01 = 70,5 %. Erreur après correction : ±1,3 % au pire (bas de plage), ±0,8 % au-dessus de 9 000 tr/min. Modèle, calcul des constantes du firmware et graphiques : notebook [`Calibration_0-10V.ipynb`](Calibration_0-10V.ipynb).
 
 ## 6. Câblage
 
